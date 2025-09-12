@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - File Not Found</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #000;
+      color: #7c3aed;
+      font-family: "Courier New", monospace;
+      text-align: center;
+    }
+
+    .glitch {
+      font-size: 6rem;
+      font-weight: bold;
+      position: relative;
+      animation: flicker 2s infinite;
+      color: #7c3aed;
+    }
+
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      right: 0;
+      overflow: hidden;
+      clip: rect(0, 900px, 0, 0);
+      pointer-events: none;
+    }
+
+    .glitch::before {
+      animation: glitchTop 2s infinite linear alternate-reverse;
+      color: #fff;
+    }
+
+    .glitch::after {
+      animation: glitchBottom 2s infinite linear alternate-reverse;
+      color: #ff00ff;
+    }
+
+    @keyframes glitchTop {
+      0% { clip: rect(0, 9999px, 0, 0); }
+      25% { clip: rect(10px, 9999px, 50px, 0); transform: translate(-5px, -5px); }
+      50% { clip: rect(85px, 9999px, 140px, 0); transform: translate(5px, 0); }
+      75% { clip: rect(55px, 9999px, 90px, 0); transform: translate(-3px, 5px); }
+      100% { clip: rect(0, 9999px, 0, 0); }
+    }
+
+    @keyframes glitchBottom {
+      0% { clip: rect(0, 9999px, 0, 0); }
+      25% { clip: rect(130px, 9999px, 170px, 0); transform: translate(5px, 5px); }
+      50% { clip: rect(60px, 9999px, 100px, 0); transform: translate(-5px, 0); }
+      75% { clip: rect(20px, 9999px, 40px, 0); transform: translate(3px, -5px); }
+      100% { clip: rect(0, 9999px, 0, 0); }
+    }
+
+    @keyframes flicker {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.8; }
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 1.5rem;
+    }
+
+    .btn {
+      margin-top: 30px;
+      padding: 12px 24px;
+      background: #7c3aed;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #5b21b6;
+    }
+  </style>
+</head>
+<body>
+  <div class="glitch" data-text="404">404</div>
+  <div class="message">File not found.<br>It may have been moved, edited, or deleted.</div>
+  <button class="btn" onclick="goHome()">Go Home</button>
+
+  <script>
+    function goHome() {
+      window.location.href = "/"; // change to your homepage
+    }
+  </script>
+</body>
+</html>
