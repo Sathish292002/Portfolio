@@ -17,35 +17,62 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }, 4000);
 
-  /* CUSTOM CURSOR */
+  /* =========================================================
+     ENHANCED CUSTOM CURSOR — dot + ring + trail + click states
+     ========================================================= */
   const cursorDot = document.querySelector(".cursor-dot");
   const cursorRing = document.querySelector(".cursor-ring");
+  const trails = document.querySelectorAll(".cursor-trail");
   const isFinePointer = window.matchMedia(
     "(hover: hover) and (pointer: fine)",
   ).matches;
 
   if (isFinePointer && cursorDot && cursorRing) {
-    let mouseX = 0,
-      mouseY = 0,
-      ringX = 0,
-      ringY = 0;
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let ringX = mouseX,
+      ringY = mouseY;
+    const trailPositions = Array.from(trails).map(() => ({
+      x: mouseX,
+      y: mouseY,
+    }));
+
     document.addEventListener("mousemove", (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
       cursorDot.style.left = `${mouseX}px`;
       cursorDot.style.top = `${mouseY}px`;
+
+      // Activate trails
+      trails.forEach((t) => t.classList.add("active"));
     });
-    function animateRing() {
+
+    // Smooth ring follow + trail follow
+    function animateCursor() {
       ringX += (mouseX - ringX) * 0.18;
       ringY += (mouseY - ringY) * 0.18;
       cursorRing.style.left = `${ringX}px`;
       cursorRing.style.top = `${ringY}px`;
-      requestAnimationFrame(animateRing);
-    }
-    animateRing();
 
+      let prevX = ringX,
+        prevY = ringY;
+      trails.forEach((trail, i) => {
+        const pos = trailPositions[i];
+        pos.x += (prevX - pos.x) * 0.35;
+        pos.y += (prevY - pos.y) * 0.35;
+        trail.style.left = `${pos.x}px`;
+        trail.style.top = `${pos.y}px`;
+        prevX = pos.x;
+        prevY = pos.y;
+      });
+
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    // Hover targets
     const hoverTargets =
-      "a, button, .skill-card, .project-card, input, textarea, .tab-btn";
+      "a, button, .skill-card, .project-card, .project-featured, input, textarea, .tab-btn, .nav-logo";
     document.querySelectorAll(hoverTargets).forEach((el) => {
       el.addEventListener("mouseenter", () =>
         cursorRing.classList.add("hover"),
@@ -53,6 +80,32 @@ document.addEventListener("DOMContentLoaded", () => {
       el.addEventListener("mouseleave", () =>
         cursorRing.classList.remove("hover"),
       );
+    });
+
+    // Text-field state
+    document.querySelectorAll("input, textarea").forEach((el) => {
+      el.addEventListener("mouseenter", () => cursorRing.classList.add("text"));
+      el.addEventListener("mouseleave", () =>
+        cursorRing.classList.remove("text"),
+      );
+    });
+
+    // Click state
+    document.addEventListener("mousedown", () =>
+      cursorRing.classList.add("click"),
+    );
+    document.addEventListener("mouseup", () =>
+      cursorRing.classList.remove("click"),
+    );
+
+    // Hide when leaving window
+    document.addEventListener("mouseleave", () => {
+      cursorDot.style.opacity = "0";
+      cursorRing.style.opacity = "0";
+    });
+    document.addEventListener("mouseenter", () => {
+      cursorDot.style.opacity = "1";
+      cursorRing.style.opacity = "1";
     });
   }
 
@@ -130,7 +183,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function typeLoop() {
       const word = words[wordIdx];
-
       if (!deleting) {
         typewriter.textContent = word.substring(0, charIdx + 1);
         charIdx++;
@@ -153,33 +205,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
     typeLoop();
-  }
-
-  /* STAT COUNTERS */
-  const statNumbers = document.querySelectorAll("[data-count]");
-  let statsAnimated = false;
-
-  function animateStats() {
-    if (statsAnimated) return;
-    const firstStat = statNumbers[0];
-    if (!firstStat) return;
-    const rect = firstStat.getBoundingClientRect();
-    if (rect.top < window.innerHeight - 100) {
-      statsAnimated = true;
-      statNumbers.forEach((el) => {
-        const target = parseInt(el.dataset.count, 10);
-        let current = 0;
-        const step = Math.max(1, Math.floor(target / 30));
-        const interval = setInterval(() => {
-          current += step;
-          if (current >= target) {
-            current = target;
-            clearInterval(interval);
-          }
-          el.textContent = current;
-        }, 30);
-      });
-    }
   }
 
   /* MARQUEE */
@@ -241,6 +266,54 @@ document.addEventListener("DOMContentLoaded", () => {
     );
     reveals.forEach((el) => revealObserver.observe(el));
   }
+
+  /* =========================================================
+     HERO SPOTLIGHT — mouse-tracked gradient (enhancement)
+     ========================================================= */
+  const hero = document.querySelector(".hero");
+  const heroSpotlight = document.querySelector(".hero-spotlight");
+  if (hero && heroSpotlight) {
+    hero.addEventListener("mousemove", (e) => {
+      const rect = hero.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      heroSpotlight.style.setProperty("--mx", `${x}%`);
+      heroSpotlight.style.setProperty("--my", `${y}%`);
+    });
+  }
+
+  /* =========================================================
+     HERO 3D CARD TILT — subtle mouse parallax
+     ========================================================= */
+  const heroCard = document.getElementById("heroCard");
+  if (heroCard && isFinePointer) {
+    heroCard.addEventListener("mousemove", (e) => {
+      const rect = heroCard.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width;
+      const y = (e.clientY - rect.top) / rect.height;
+      const rotY = (x - 0.5) * 12;
+      const rotX = (y - 0.5) * -12;
+      heroCard.style.transform = `rotateY(${rotY}deg) rotateX(${rotX}deg)`;
+    });
+    heroCard.addEventListener("mouseleave", () => {
+      heroCard.style.transform = "";
+    });
+  }
+
+  /* =========================================================
+     MAGNETIC BUTTONS — subtle pull toward cursor
+     ========================================================= */
+  document.querySelectorAll(".btn-magnetic").forEach((btn) => {
+    btn.addEventListener("mousemove", (e) => {
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
+    });
+    btn.addEventListener("mouseleave", () => {
+      btn.style.transform = "";
+    });
+  });
 
   /* CONTACT FORM */
   const form = document.getElementById("contactForm");
@@ -415,7 +488,6 @@ document.addEventListener("DOMContentLoaded", () => {
       window.requestAnimationFrame(() => {
         updateScrollProgress();
         updateNav();
-        animateStats();
         ticking = false;
       });
       ticking = true;

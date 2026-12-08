@@ -23,6 +23,9 @@
   <!-- CUSTOM CURSOR -->
   <div class="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="cursor-trail" aria-hidden="true"></div>
+  <div class="cursor-trail" aria-hidden="true"></div>
+  <div class="cursor-trail" aria-hidden="true"></div>
 
   <!-- SCROLL PROGRESS -->
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -36,11 +39,13 @@
     </div>
   </div>
 
-  <!-- BACKGROUND ORBS -->
+  <!-- BACKGROUND ORBS + AURORA -->
   <div class="bg-orbs" aria-hidden="true">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
+    <div class="aurora"></div>
+    <div class="grid-lines"></div>
   </div>
 
   <div class="noise-overlay" aria-hidden="true"></div>
@@ -88,18 +93,30 @@
     </a>
   </div>
 
-  <!-- HERO -->
+  <!-- ============ HERO ============ -->
   <section class="hero" id="home">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-orb-1"></div>
+      <div class="hero-orb-2"></div>
+      <div class="hero-spotlight"></div>
+    </div>
+
     <div class="container hero-grid">
       <div class="hero-content">
         <div class="hero-badge reveal">
           <span class="pulse-dot"></span>
-          Available for freelance & full-time
+          <span class="badge-text">Available for freelance &amp; full-time</span>
         </div>
 
-        <h1 class="hero-title reveal">
-          <span class="line">Hi, I'm <span class="gradient-text">Sathish</span></span>
-          <span class="line line-2">I build <span class="type-wrap"><span id="typewriter"></span><span class="type-cursor"></span></span></span>
+        <h1 class="hero-title">
+          <span class="line reveal-stagger" style="--d: 0ms">
+            <span class="word">Hi,</span> <span class="word">I'm</span>
+            <span class="word gradient-text shimmer">Sathish</span>
+          </span>
+          <span class="line line-2 reveal-stagger" style="--d: 150ms">
+            <span class="word">I</span> <span class="word">build</span>
+            <span class="type-wrap"><span id="typewriter"></span><span class="type-cursor"></span></span>
+          </span>
         </h1>
 
         <p class="hero-desc reveal">
@@ -109,24 +126,25 @@
         </p>
 
         <div class="hero-cta reveal">
-          <a href="#projects" class="btn btn-primary btn-lg">
+          <a href="#projects" class="btn btn-primary btn-lg btn-magnetic">
             View Projects <i class="fa-solid fa-arrow-right"></i>
           </a>
-          <a href="#contact" class="btn btn-ghost btn-lg">
+          <a href="#contact" class="btn btn-ghost btn-lg btn-magnetic">
             <i class="fa-regular fa-paper-plane"></i> Let's Talk
           </a>
         </div>
 
         <div class="hero-socials reveal">
           <a href="https://www.linkedin.com/in/sathish292002/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="https://github.com/sathish292002" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
           <a href="mailto:sathishs292002@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
         </div>
       </div>
 
       <div class="hero-visual reveal">
-        <div class="hero-card-3d">
+        <div class="hero-card-3d" id="heroCard">
           <div class="hero-glow"></div>
+          <div class="orbit-ring"></div>
           <div class="code-window">
             <div class="code-header">
               <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
@@ -303,7 +321,7 @@
     <div class="container">
       <div class="section-head reveal">
         <span class="section-tag">03 — Journey</span>
-        <h2 class="section-title">Experience & <span class="gradient-text">Education</span></h2>
+        <h2 class="section-title">Experience &amp; <span class="gradient-text">Education</span></h2>
       </div>
 
       <div class="timeline">
@@ -400,7 +418,7 @@
     </div>
   </section>
 
-  <!-- PROJECTS -->
+  <!-- ============ PROJECTS ============ -->
   <section class="section projects" id="projects">
     <div class="container">
       <div class="section-head reveal">
@@ -409,20 +427,20 @@
       </div>
 
       <!-- Featured: Jasmine's Beauty Lounge -->
-      <div class="project-featured reveal">
+      <a href="https://jasminesbeautylounge.com/" target="_blank" rel="noopener" class="project-featured reveal">
         <div class="project-featured-img">
           <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1750357875/cd_lpx73t.jpg"
                alt="Jasmine's Beauty Lounge website" loading="lazy" />
           <div class="project-featured-overlay">
             <span class="project-tag featured">⭐ Featured</span>
-            <span class="project-tag">Contract</span>
+            <span class="project-tag">Live Site</span>
           </div>
         </div>
         <div class="project-featured-body">
           <div class="project-featured-meta">
             <span class="timeline-date current">Oct 2026 – Present</span>
           </div>
-          <h3>Jasmine's Beauty Lounge</h3>
+          <h3>Jasmine's Beauty Lounge <i class="fa-solid fa-arrow-up-right-from-square project-ext-icon"></i></h3>
           <p class="project-featured-desc">
             A modern, responsive business website for a premium beauty salon. Built with
             React.js using a component-based architecture, dedicated service pages, and
@@ -438,11 +456,16 @@
           <div class="project-tech">
             <span>React.js</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span>
           </div>
+          <span class="project-link">
+            View Live Site <i class="fa-solid fa-arrow-right"></i>
+          </span>
         </div>
-      </div>
+      </a>
 
       <!-- Other Projects -->
       <div class="project-grid">
+
+        <!-- Hand Gesture Virtual Mouse -->
         <article class="project-card reveal">
           <div class="project-img">
             <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1749576301/app/virtual-mouse.png"
@@ -461,24 +484,26 @@
           </div>
         </article>
 
-        <article class="project-card reveal">
+        <!-- Personal Portfolio -->
+        <a href="https://sathish292002.github.io/Portfolio/" target="_blank" rel="noopener" class="project-card reveal">
           <div class="project-img">
             <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1750357875/cd_lpx73t.jpg"
                  alt="Personal Portfolio Website" loading="lazy" />
             <div class="project-overlay">
               <span class="project-tag">Web</span>
-              <span class="project-tag">Portfolio</span>
+              <span class="project-tag">Live Site</span>
             </div>
           </div>
           <div class="project-body">
-            <h3>Personal Portfolio</h3>
+            <h3>Personal Portfolio <i class="fa-solid fa-arrow-up-right-from-square project-ext-icon"></i></h3>
             <p>Responsive portfolio with smooth animations, clean UI, and modular CSS — optimized for desktop and mobile.</p>
             <div class="project-tech">
               <span>HTML</span><span>CSS</span><span>JavaScript</span>
             </div>
           </div>
-        </article>
+        </a>
 
+        <!-- Coming Soon -->
         <article class="project-card reveal">
           <div class="project-img">
             <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1750730392/Untitled_design_fwn39f.png"
@@ -493,6 +518,7 @@
             <div class="project-tech"><span>React</span><span>Node</span><span>PostgreSQL</span></div>
           </div>
         </article>
+
       </div>
     </div>
   </section>
@@ -535,7 +561,7 @@
 
           <div class="contact-socials">
             <a href="https://www.linkedin.com/in/sathish292002/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://github.com/sathish292002" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
             <a href="mailto:sathishs292002@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
           </div>
         </div>
@@ -598,7 +624,7 @@
         <div class="footer-col">
           <h5>Connect</h5>
           <a href="https://www.linkedin.com/in/sathish292002/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/sathish292002" target="_blank" rel="noopener">GitHub</a>
           <a href="mailto:sathishs292002@gmail.com">Email</a>
         </div>
 
