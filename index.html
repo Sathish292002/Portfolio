@@ -1,953 +1,644 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sathish Software Developer</title>
-  <meta name="theme-color" content="#7c3aed">
-  <!-- Favicon -->
-  <link id="favicon" rel="icon" type="image/png"
-    href="https://res.cloudinary.com/dncyjrbtx/image/upload/v1750729623/search_sdyn1k.png">
-  <!-- Bootstrap 5.3.3 CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Icons awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <!-- Style css -->
-  <link rel="stylesheet" href="styles.css">
-  <!-- slider -->
-  <!-- jQuery -->
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  <!-- Slick CSS -->
-  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
-  <!-- Slick JS -->
-  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
-</head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sathish — Software Developer</title>
+  <meta name="description" content="Sathish — Software Developer building fast, responsive, user-centric web experiences with React, Next.js & WordPress." />
+  <meta name="theme-color" content="#0a0a0f" />
 
+  <link id="favicon" rel="icon" type="image/png"
+    href="https://res.cloudinary.com/dncyjrbtx/image/upload/v1750729623/search_sdyn1k.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
 <body>
-  <div class="cursor"></div>
-  <div id="loader" class="spinner">
-    <div></div>
-    <div></div>
-    <div></div>
-    <div></div>
-    <div></div>
-    <div></div>
-    <div></div>
-    <div></div>
-    <div></div>
-    <div></div>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- SCROLL PROGRESS -->
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- PRELOADER -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-inner">
+      <div class="preloader-logo"><span>S</span></div>
+      <div class="preloader-bar"><div class="preloader-fill"></div></div>
+      <p class="preloader-text">Loading experience...</p>
+    </div>
   </div>
 
+  <!-- BACKGROUND ORBS -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
 
-  <div id="content" style="display: none;">
-    <!-- Navbar section -->
-    <nav class="navbar container-fluid d-none d-md-block fixed-top">
-      <div class="">
-        <div class="row">
-          <div class="logo col-md-2 align-self-center">
-            <span class="glitch" data-text="Sathish"><a href="#home">Sathish</a></span>
-          </div>
-          <div class="col-md-8 align-self-center">
-            <ul class="nav-links">
-              <li><a href="#home" class="active">Home</a></li>
-              <li><a href="#about">About</a></li>
-              <li><a href="#skills">Skills</a></li>
-              <li><a href="#education">Education</a></li>
-              <li><a href="#projects">Project</a></li>
-              <li><a href="#contact">Contact</a></li>
-            </ul>
-          </div>
-          <div class="col-md-2 align-self-center">
-            <div class="right-icons">
-              <a href="./assets/Sathish_Software_Developer_Resume.pdf" download target="_blank" class="download-btn">
-                <i class="fa fa-download"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </nav>
-    <!-- Mobile Navbar (Only shows on small devices) -->
-    <nav class="container-fluid navbar navbar-dark bg-dark fixed-top d-block d-md-none">
-      <div class="d-flex justify-content-between align-items-center">
+  <div class="noise-overlay" aria-hidden="true"></div>
 
-        <!-- Logo -->
-        <a class="navbar-brand" href="#home">
-          <span class="highlight">Sathish</span>
+  <!-- NAVIGATION -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">
+        <span class="logo-mark">S</span>
+        <span class="logo-text">Sathish<span class="dot">.</span></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="./assets/Sathish_Software_Developer_Resume.pdf" download class="btn btn-sm btn-primary">
+          <i class="fa-solid fa-download"></i> Resume
         </a>
-
-        <!-- Hamburger Toggle Button -->
-        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar"
-          aria-controls="offcanvasNavbar">
-          <span class="navbar-toggler-icon"></span>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
         </button>
-
-        <!-- Offcanvas Menu -->
-        <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="offcanvasNavbar"
-          aria-labelledby="offcanvasNavbarLabel">
-          <div class="offcanvas-header">
-            <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Menu</h5>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
-              aria-label="Close"></button>
-          </div>
-          <div class="offcanvas-body">
-            <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
-              <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
-              <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-              <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-              <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
-              <li class="nav-item"><a class="nav-link" href="#projects">Project</a></li>
-              <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-            </ul>
-
-            <!-- Resume Button -->
-            <div class="mt-3">
-              <a href="./assets/Sathish_Software_Developer_Resume.pdf" download target="_blank" class="button-all">
-                <i class="fa fa-download me-2"></i> Resume
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </nav>
-
-    <!-- banner -->
-    <div id="home" class="banner-section-background pt-5 align-content-center block">
-      <div class="container">
-        <div class="row">
-          <div class="col-sm-12 col-md-6 col-lg-6 container2 align-self-center pt-5">
-            <main class="hero">
-              <p class="intro">
-                <span class="emoje-intro">👋</span> Hello, I'm <span class="highlight">Sathish</span>
-              </p>
-              <h1>
-                <span class="">I'm Software</span> <br class="d-block d-md-none">
-                <span class="highlight" id="typewriter"></span><span class="cursor-2"></span>
-              </h1>
-              <p>Experiences skilled in HTML, CSS, JavaScript, React, Next.js, Python, Java, C++, WordPress, PHP, Figma,
-                and
-                MySQL.</p>
-              <div class="d-flex flex-column flex-md-row gap-2 gap-md-5 justify-content-center justify-content-sm-start">
-                <div>
-                  <a href="./assets/Sathish_Software_Developer_Resume.pdf" download target="_blank"
-                    class="mt-3 button-all">Download CV <i class="fas fa-arrow-right ms-1"></i></a>
-                </div>
-                <div>
-                  <a href="#contact" class="mt-3 button-all">Hiring Me <i class="fas fa-arrow-right ms-1"></i></a>
-                </div>
-              </div>
-            </main>
-
-
-          </div>
-          <div class="col-sm-12 col-md-6 col-lg-6 align-self-center">
-            <spline-viewer url="https://prod.spline.design/K0K7b2CM1JeZ6S-H/scene.splinecode"
-              class="image-3d img-fluid"></spline-viewer>
-          </div>
-        </div>
-
       </div>
     </div>
-    <!-- section -->
-    <!-- about-section -->
-    <section class="intro-section text-white" id="about">
-      <div class="container block">
-        <div class="row align-items-center justify-content-center">
-          <h2 class="text-center pt-3 pb-3 about-header">About Me</h2>
-          <div class="col-sm-12 col-md-10 mt-4 mt-md-0 about-me">
-            <h2 class="self-taught">
-              Hello! I’m <span class="highlight">Sathish</span>, a passionate
-              <span class="text-highlight">Software Developer</span>,
-              <span class="text-highlight">Full-Stack Developer</span>,
-              <span class="text-highlight">Front-End Developer</span>, and
-              <span class="text-highlight">Software Tester</span> with 1 year of hands-on experience.
-              Skilled in <span class="text-highlight">HTML</span>, <span class="text-highlight">CSS</span>,
-              <span class="text-highlight">JavaScript</span>, and modern frameworks like
-              <span class="text-highlight">React JS</span> and <span class="text-highlight">Next JS</span>.
-              Proficient in backend technologies including <span class="text-highlight">Python</span>
-              and <span class="text-highlight">Java</span>, with additional experience in WordPress development.
-              Adept at building and testing responsive web applications using industry-standard tools,
-              with a strong focus on clean code, problem-solving, and continuous learning.
-            </h2>
+  </nav>
 
-            <div>
-              <div class="d-flex flex-column flex-md-row gap-2 gap-md-5 justify-content-center">
-                <div>
-                  <a href="./assets/Sathish_Software_Developer_Resume.pdf" download target="_blank"
-                    class="mt-3 button-all">Download CV <i class="fas fa-arrow-right ms-1"></i></a>
-                </div>
-                <div>
-                  <a href="https://www.linkedin.com/in/sathish292002/" class="mt-3 button-all" target="_blank">
-                    Linkedin <i class="fab fa-linkedin ms-1"></i>
-                  </a>
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul class="mobile-links">
+      <li><a href="#home" class="mobile-link">Home</a></li>
+      <li><a href="#about" class="mobile-link">About</a></li>
+      <li><a href="#skills" class="mobile-link">Skills</a></li>
+      <li><a href="#experience" class="mobile-link">Experience</a></li>
+      <li><a href="#projects" class="mobile-link">Projects</a></li>
+      <li><a href="#contact" class="mobile-link">Contact</a></li>
+    </ul>
+    <a href="./assets/Sathish_Software_Developer_Resume.pdf" download class="btn btn-primary btn-block mt-3">
+      <i class="fa-solid fa-download"></i> Download Resume
+    </a>
+  </div>
 
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge reveal">
+          <span class="pulse-dot"></span>
+          Available for freelance & full-time
+        </div>
+
+        <h1 class="hero-title reveal">
+          <span class="line">Hi, I'm <span class="gradient-text">Sathish</span></span>
+          <span class="line line-2">I build <span class="type-wrap"><span id="typewriter"></span><span class="type-cursor"></span></span></span>
+        </h1>
+
+        <p class="hero-desc reveal">
+          Software Developer with 1+ year of experience crafting responsive, performant web apps
+          using <strong>React</strong>, <strong>Next.js</strong>, <strong>JavaScript</strong> and <strong>WordPress</strong>.
+          Focused on clean code, smooth UX, and real-world problem solving.
+        </p>
+
+        <div class="hero-cta reveal">
+          <a href="#projects" class="btn btn-primary btn-lg">
+            View Projects <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="#contact" class="btn btn-ghost btn-lg">
+            <i class="fa-regular fa-paper-plane"></i> Let's Talk
+          </a>
+        </div>
+
+        <div class="hero-stats reveal">
+          <div class="stat"><div><h3 data-count="15">0</h3><span>+</span></div><p>Projects</p></div>
+          <div class="stat"><div><h3 data-count="1">0</h3><span>+</span></div><p>Years Exp.</p></div>
+          <div class="stat"><div><h3 data-count="10">0</h3><span>+</span></div><p>Technologies</p></div>
+        </div>
+
+        <div class="hero-socials reveal">
+          <a href="https://www.linkedin.com/in/sathish292002/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="mailto:sathishs292002@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="hero-card-3d">
+          <div class="hero-glow"></div>
+          <div class="code-window">
+            <div class="code-header">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+              <span class="code-filename">developer.js</span>
+            </div>
+            <pre class="code-body"><code><span class="c-key">const</span> <span class="c-var">developer</span> = {
+  <span class="c-prop">name</span>: <span class="c-str">"Sathish"</span>,
+  <span class="c-prop">role</span>: <span class="c-str">"Software Developer"</span>,
+  <span class="c-prop">stack</span>: [<span class="c-str">"React"</span>, <span class="c-str">"Next.js"</span>, <span class="c-str">"Node"</span>],
+  <span class="c-prop">passion</span>: <span class="c-str">"Clean Code ✨"</span>,
+  <span class="c-fn">available</span>: <span class="c-bool">true</span>
+};</code></pre>
+          </div>
+          <div class="floating-chip chip-1">⚛️ React</div>
+          <div class="floating-chip chip-2">▲ Next.js</div>
+          <div class="floating-chip chip-3">🎨 Figma</div>
+        </div>
+      </div>
+    </div>
+
+    <a href="#about" class="scroll-indicator" aria-label="Scroll down">
+      <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
+      <span>Scroll</span>
+    </a>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-section" aria-hidden="true">
+    <div class="marquee">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">01 — About</span>
+        <h2 class="section-title">A developer who <span class="gradient-text">cares</span> about the details</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-visual reveal">
+          <div class="about-img-wrap">
+            <div class="about-img-glow"></div>
+            <div class="about-card">
+              <div class="about-avatar">
+                <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1749317762/app/ca6yag7tphn531iipoz4.png" alt="Sathish" />
+              </div>
+              <div class="about-badge">
+                <i class="fa-solid fa-code"></i>
+                <div>
+                  <strong>1+ Years</strong>
+                  <small>Hands-on Experience</small>
                 </div>
               </div>
             </div>
           </div>
         </div>
+
+        <div class="about-content reveal">
+          <p class="about-lead">
+            I'm <span class="accent">Sathish</span>, a passionate <strong>Software Developer</strong>,
+            <strong>Full-Stack Developer</strong>, and <strong>Front-End Specialist</strong> based in Chennai.
+          </p>
+          <p class="about-text">
+            I love turning complex problems into elegant, responsive interfaces. From building
+            scalable React components to crafting custom WordPress themes, I focus on delivering
+            clean, maintainable code with real user value.
+          </p>
+
+          <div class="about-highlights">
+            <div class="highlight-item">
+              <i class="fa-solid fa-bolt"></i>
+              <div><strong>Fast Learner</strong><p>Quickly adapts to new stacks and tools</p></div>
+            </div>
+            <div class="highlight-item">
+              <i class="fa-solid fa-palette"></i>
+              <div><strong>Design-Minded</strong><p>Balances aesthetics with performance</p></div>
+            </div>
+            <div class="highlight-item">
+              <i class="fa-solid fa-shield-halved"></i>
+              <div><strong>Test-Driven</strong><p>Ensures quality via thorough testing</p></div>
+            </div>
+            <div class="highlight-item">
+              <i class="fa-solid fa-people-group"></i>
+              <div><strong>Team Player</strong><p>Thrives in collaborative environments</p></div>
+            </div>
+          </div>
+
+          <div class="about-cta">
+            <a href="./assets/Sathish_Software_Developer_Resume.pdf" download class="btn btn-primary">
+              <i class="fa-solid fa-download"></i> Download CV
+            </a>
+            <a href="https://www.linkedin.com/in/sathish292002/" target="_blank" rel="noopener" class="btn btn-ghost">
+              <i class="fa-brands fa-linkedin"></i> LinkedIn
+            </a>
+          </div>
+        </div>
       </div>
-    </section>
-    <!-- skill set -->
-    <section class="container block" id="skills">
-      <div class="row skill-section">
-        <div class="col-sm-12">
-          <h3 class="text-center pt-3 pb-3 about-header">My Skill</h3>
+    </div>
+  </section>
 
-          <div class="tabs-container">
-            <div class="tab-buttons">
-              <button class="active" onclick="showTab(event, 'web')">Frontend</button>
-              <button onclick="showTab(event, 'programming')">Backend</button>
-              <button onclick="showTab(event, 'database')">Databases</button>
-              <button onclick="showTab(event, 'office')">Office Tools</button>
-              <button onclick="showTab(event, 'design')">Design</button>
-            </div>
+  <!-- SKILLS -->
+  <section class="section skills" id="skills">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">02 — Skills</span>
+        <h2 class="section-title">My <span class="gradient-text">tech stack</span></h2>
+      </div>
 
-            <div id="web" class="tab-content active">
+      <div class="skills-tabs reveal">
+        <button class="tab-btn active" data-tab="frontend">Frontend</button>
+        <button class="tab-btn" data-tab="backend">Backend</button>
+        <button class="tab-btn" data-tab="database">Databases</button>
+        <button class="tab-btn" data-tab="tools">Tools</button>
+        <button class="tab-btn" data-tab="design">Design</button>
+      </div>
 
-              <div class="skills-grid">
-                <div class="skill-card ">
-                  <i class="fab fa-html5"></i>
-                  <h3> HTML</h3>
-                </div>
-
-                <div class="skill-card ">
-                  <i class="fab fa-css3-alt"></i>
-                  <h3>CSS</h3>
-                </div>
-
-                <div class="skill-card ">
-                  <i class="fab fa-js"></i>
-                  <h3> JavaScript</h3>
-                </div>
-
-                <div class="skill-card ">
-                  <i class="fab fa-bootstrap"></i>
-                  <h3> Bootstrap</h3>
-                </div>
-
-                <div class="skill-card ">
-                  <i class="fab fa-react"></i>
-                  <h3> React JS</h3>
-                </div>
-
-                <div class="skill-card ">
-                  <i class="fab fa-nextjs "></i>
-                  <h3> Next JS</h3>
-                </div>
-
-                <div class="skill-card">
-                  <i class="fab fa-react"></i>
-                  <h3>React Bootstrap</h3>
-
-                </div>
-
-                <div class="skill-card">
-                  <i class="fas fa-terminal"></i>
-                  <h3>TypeScript</h3>
-                </div>
-
-
-                <div class="skill-card ">
-                  <i class="fab fa-wordpress "></i>
-                  <h3> WordPress</h3>
-                </div>
-              </div>
-
-
-            </div>
-
-
-            <div id="programming" class="tab-content">
-              <div class="skills-grid">
-                <div class="skill-card">
-                  <i class="fab fa-c"></i>
-                  <h3> C Programming</h3>
-                </div>
-
-                <div class="skill-card">
-                  <i class="fab fa-">C++</i>
-                  <h3> C++</h3>
-                </div>
-                <div class="skill-card">
-                  <i class="fab fa-java"></i>
-                  <h3>Java</h3>
-
-                </div>
-                <div class="skill-card">
-                  <i class="fab fa-python"></i>
-                  <h3>Python</h3>
-
-                </div>
-              </div>
-            </div>
-
-            <div id="database" class="tab-content">
-              <div class="skills-grid">
-                <div class="skill-card">
-                  <i class="fas fa-database" aria-hidden="true"></i>
-
-                  <h3>MySQL</h3>
-
-                </div>
-              </div>
-            </div>
-
-
+      <div class="skills-panels reveal">
+        <div class="tab-panel active" data-panel="frontend">
+          <div class="skill-grid">
+            <div class="skill-card"><i class="fa-brands fa-html5" style="color:#e34c26"></i><h4>HTML5</h4></div>
+            <div class="skill-card"><i class="fa-brands fa-css3-alt" style="color:#2965f1"></i><h4>CSS3</h4></div>
+            <div class="skill-card"><i class="fa-brands fa-js" style="color:#f7df1e"></i><h4>JavaScript</h4></div>
+            <div class="skill-card"><i class="fa-brands fa-react" style="color:#61dafb"></i><h4>React</h4></div>
+            <div class="skill-card"><i class="fa-brands fa-bootstrap" style="color:#7952b3"></i><h4>Bootstrap</h4></div>
+            <div class="skill-card"><i class="fa-brands fa-wordpress" style="color:#21759b"></i><h4>WordPress</h4></div>
+            <div class="skill-card"><span class="skill-emoji">▲</span><h4>Next.js</h4></div>
+            <div class="skill-card"><span class="skill-emoji">📘</span><h4>TypeScript</h4></div>
           </div>
+        </div>
 
-          <div id="office" class="tab-content">
-            <div class="skills-grid">
-              <div class="skill-card ">
-                <i class="fas fa-file-word"></i>
-                <h3>Microsoft Word</h3>
-              </div>
-
-              <div class="skill-card">
-                <i class="fas fa-file-excel"></i>
-                <h3>Microsoft Excel</h3>
-              </div>
-
-              <div class="skill-card">
-                <i class="fas fa-file-powerpoint"></i>
-                <h3>Microsoft PowerPoint</h3>
-              </div>
-            </div>
-
+        <div class="tab-panel" data-panel="backend">
+          <div class="skill-grid">
+            <div class="skill-card"><i class="fa-brands fa-node-js" style="color:#68a063"></i><h4>Node.js</h4></div>
+            <div class="skill-card"><i class="fa-brands fa-python" style="color:#3776ab"></i><h4>Python</h4></div>
+            <div class="skill-card"><i class="fa-brands fa-java" style="color:#f89820"></i><h4>Java</h4></div>
+            <div class="skill-card"><i class="fa-brands fa-php" style="color:#777bb4"></i><h4>PHP</h4></div>
+            <div class="skill-card"><i class="fa-solid fa-code" style="color:#a8b9cc"></i><h4>C / C++</h4></div>
           </div>
+        </div>
 
-          <div id="design" class="tab-content">
+        <div class="tab-panel" data-panel="database">
+          <div class="skill-grid">
+            <div class="skill-card"><i class="fa-solid fa-database" style="color:#00758f"></i><h4>MySQL</h4></div>
+            <div class="skill-card"><i class="fa-solid fa-database" style="color:#336791"></i><h4>PostgreSQL</h4></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="tools">
+          <div class="skill-grid">
+            <div class="skill-card"><i class="fa-brands fa-git-alt" style="color:#f1502f"></i><h4>Git</h4></div>
+            <div class="skill-card"><i class="fa-brands fa-github"></i><h4>GitHub</h4></div>
+            <div class="skill-card"><i class="fa-brands fa-figma" style="color:#f24e1e"></i><h4>Figma</h4></div>
+            <div class="skill-card"><i class="fa-solid fa-paper-plane" style="color:#ff6c37"></i><h4>Postman</h4></div>
+            <div class="skill-card"><i class="fa-brands fa-docker" style="color:#2496ed"></i><h4>Docker</h4></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="design">
+          <div class="skill-grid">
+            <div class="skill-card"><i class="fa-brands fa-figma" style="color:#f24e1e"></i><h4>Figma</h4></div>
+            <div class="skill-card"><i class="fa-solid fa-pen-nib" style="color:#00c4cc"></i><h4>Canva</h4></div>
+            <div class="skill-card"><i class="fa-solid fa-paintbrush" style="color:#5c5543"></i><h4>GIMP</h4></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE / EDUCATION -->
+  <section class="section experience" id="experience">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">03 — Journey</span>
+        <h2 class="section-title">Experience & <span class="gradient-text">Education</span></h2>
+      </div>
+
+      <div class="timeline">
+
+        <!-- Accenture — Current -->
+        <div class="timeline-item reveal">
+          <div class="timeline-icon"><i class="fa-solid fa-hospital"></i></div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <span class="timeline-date current">Apr 2026 – Present</span>
+              <span class="timeline-badge">Current</span>
+            </div>
+            <h3>Healthcare Operations New Associate</h3>
+            <h4>Accenture in India</h4>
             <ul>
-              <div class="skills-grid">
-                <!-- Figma -->
-                <div class="skill-card">
-                  <i class="fab fa-figma"></i>
-                  <h3>Figma</h3>
-
-                </div>
-
-                <!-- Canva -->
-                <div class="skill-card">
-                  <i class="fas fa-pen-nib"></i>
-                  <h3>Canva</h3>
-
-                </div>
-
-                <!-- GIMP -->
-                <div class="skill-card">
-                  <i class="fas fa-paint-brush"></i>
-                  <h3>GIMP</h3>
-
-                </div>
-              </div>
-
+              <li>Manage healthcare operations, administrative workflows, and healthcare data processing.</li>
+              <li>Process healthcare benefits, verify medical records, and maintain accurate insurance information.</li>
+              <li>Handle claims-related documentation while adhering to established quality standards.</li>
+              <li>Collaborate with cross-functional teams to support efficient operational workflows.</li>
             </ul>
           </div>
         </div>
-      </div>
-    </section>
 
-    <div class="wrapper">
-      <!-- Left to Right -->
-      <div class="marquee">
-        <div class="marquee__group">
-          <div class="tech-icons">
-            <div class="image-container">
-              <img
-                src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1743992561/text%20editors/p3tnymg7l4xkt92se2oj.svg"
-                alt="VS Code" title="Virtual Studio Code" />
-            </div>
-            <div class="image-container">
-              <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1743992576/ides/d8mxw1znsojvn8wrm3hp.svg"
-                alt="PyCharm" title="PyCharm" />
-            </div>
-            <div class="image-container">
-              <img
-                src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1756178893/opengraph-image.375711d3_r2pjij.png"
-                alt="cursor" title="Cursor" />
-            </div>
-            <div class="image-container">
-              <img
-                src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1756185872/sublime-text-logo_svgstack_com_31411756185854_svic38.svg"
-                alt="Sublime Text" title="Sublime Text" />
-            </div>
-            <div class="image-container">
-              <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1743992565/cloud/ftiukljtbuf0s4rtur8o.svg"
-                alt="Git Lab" title="Git Lab" />
-            </div>
-            <div class="image-container">
-              <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1743992563/cloud/vbz9zcqof2rnyicrleqk.svg"
-                alt="GitHub" title="GitHub" style="filter: invert(1);" />
-            </div>
-            <div class="image-container">
-              <img
-                src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1743992609/social%20icons/lr4zf08qazysjcfgliwq.svg"
-                alt="Docker" title="Docker" />
-            </div>
-            <div class="image-container">
-              <img src="https://seeklogo.com/images/P/postman-logo-0087CA0D15-seeklogo.com.png" alt="Postman"
-                title="Postman" />
-            </div>
-            <div class="image-container">
-              <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1756186093/git-logo-0345_a7tezc.png"
-                alt="Git" title="Git" />
-            </div>
-            <div class="image-container">
-              <img
-                src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1743992600/social%20icons/yzxv6assqan9bns9vbpx.svg"
-                alt="Chrome DevTools" title="Chrome DevTools" />
-            </div>
-            <div class="image-container">
-              <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1756185426/FIG_wsfn58.png" alt="Figma"
-                title="Figma" />
-            </div>
-            <div class="image-container">
-              <img
-                src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1756185356/1656734305canva-app-icon_r0ggab.png"
-                alt="Canva" title="Canva" />
-            </div>
-            <div class="image-container">
-              <img
-                src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1743992586/social%20icons/qztybcnuddcka4lzh8yi.svg"
-                alt="Adobe XD" title="Adobe XD" />
-            </div>
-            <div class="image-container">
-              <img
-                src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1756185545/github-copilot-logo_svgstack_com_28101756185529_scte9o.png"
-                alt="GitHub Copilot" title="GitHub Copilot" style="filter: invert(1);" />
-            </div>
-            <div class="image-container">
-              <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1756187059/codeium-dark-logo_xdblew.svg"
-                alt="Codeium" title="Codeium" style="filter: invert(1);" />
-            </div>
-            <div class="image-container">
-              <img
-                src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1743992561/text%20editors/p3tnymg7l4xkt92se2oj.svg"
-                alt="VS Code" title="Virtual Studio Code" />
-            </div>
-            <div class="image-container">
-              <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1743992576/ides/d8mxw1znsojvn8wrm3hp.svg"
-                alt="PyCharm" title="PyCharm" />
-            </div>
-            <div class="image-container">
-              <img
-                src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1756178893/opengraph-image.375711d3_r2pjij.png"
-                alt="cursor" title="Cursor" />
-            </div>
-            <div class="image-container">
-              <img
-                src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1756185872/sublime-text-logo_svgstack_com_31411756185854_svic38.svg"
-                alt="Sublime Text" title="Sublime Text" />
-            </div>
-            <div class="image-container">
-              <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1743992565/cloud/ftiukljtbuf0s4rtur8o.svg"
-                alt="Git Lab" title="Git Lab" />
-            </div>
-            <div class="image-container">
-              <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1743992563/cloud/vbz9zcqof2rnyicrleqk.svg"
-                alt="GitHub" title="GitHub" style="filter: invert(1);" />
-            </div>
-            <div class="image-container">
-              <img
-                src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1743992609/social%20icons/lr4zf08qazysjcfgliwq.svg"
-                alt="Docker" title="Docker" />
-            </div>
-            <div class="image-container">
-              <img src="https://seeklogo.com/images/P/postman-logo-0087CA0D15-seeklogo.com.png" alt="Postman"
-                title="Postman" />
-            </div>
-            <div class="image-container">
-              <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1756186093/git-logo-0345_a7tezc.png"
-                alt="Git" title="Git" />
-            </div>
-            <div class="image-container">
-              <img
-                src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1743992600/social%20icons/yzxv6assqan9bns9vbpx.svg"
-                alt="Chrome DevTools" title="Chrome DevTools" />
-            </div>
-            <div class="image-container">
-              <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1756185426/FIG_wsfn58.png" alt="Figma"
-                title="Figma" />
-            </div>
-            <div class="image-container">
-              <img
-                src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1756185356/1656734305canva-app-icon_r0ggab.png"
-                alt="Canva" title="Canva" />
-            </div>
-            <div class="image-container">
-              <img
-                src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1743992586/social%20icons/qztybcnuddcka4lzh8yi.svg"
-                alt="Adobe XD" title="Adobe XD" />
-            </div>
-            <div class="image-container">
-              <img
-                src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1756185545/github-copilot-logo_svgstack_com_28101756185529_scte9o.png"
-                alt="GitHub Copilot" title="GitHub Copilot" style="filter: invert(1);" />
-            </div>
-            <div class="image-container">
-              <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1756187059/codeium-dark-logo_xdblew.svg"
-                alt="Codeium" title="Codeium" style="filter: invert(1);" />
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-
-
-    <!-- education section -->
-    <section class="container Qualification-section p-1 block " id="education">
-      <div class="row justify-content-center">
-        <h2 class="about-header text-center pt-3 pb-3">Qualification</h2>
-        <!-- Education -->
-        <div class="col-sm-12 col-md-6 col-lg-6 p-1 card-elementer">
-          <div class="p-4 rounded section-box education-box magnetic-box">
-            <h2 class="header-card-h2">Education</h2>
-            <div class="mb-4">
-              <div class="d-block d-md-flex justify-content-between">
-                <div>
-                  <h5 class="header-card-h2"><i class="fas fa-graduation-cap me-2"></i> Dr. M.G.R. Education and
-                    Research Institute</h5>
-                </div>
-                <div class="box-small">
-                  <div class="small">2021 – 2024</div>
-                </div>
-              </div>
-              <p class="text-muted">Bachelor of Computer Applications (BCA)</p>
-              <hr>
-            </div>
-            <div>
-              <div class="d-block d-md-flex justify-content-between">
-                <div>
-                  <h5 class="header-card-h2"><i class="fas fa-school me-2"></i> Christ Matriculation & Higher Secondary
-                    School</h5>
-                </div>
-                <div class="box-small">
-                  <div class="small">2020 – 2021</div>
-                </div>
-              </div>
-              <p class="text-muted">Higher Secondary Certificate (HSC)</p>
-              <hr>
-            </div>
-            <div>
-              <div class="d-block d-md-flex justify-content-between">
-                <div>
-                  <h5 class="header-card-h2"><i class="fas fa-school me-2"></i> Christ Matriculation & Higher Secondary
-                    School</h5>
-                </div>
-                <div class="box-small">
-                  <div class="small">2018 – 2019</div>
-                </div>
-              </div>
-              <p class="text-muted">Senior Secondary (10th)</p>
-              <hr>
-            </div>
-          </div>
-        </div>
-
-        <!-- Experiences -->
-        <div class="col-sm-12 col-md-6 col-lg-6 p-1 card-elementer">
-          <div class="p-4 rounded section-box interests-box">
-            <h2 class="header-card-h2">Experiences</h2>
-            <div class="" aria-hidden="true">
-              <div class="card-body">
-                <div class="mb-4">
-                  <div class="d-block d-md-flex align-items-center justify-content-between">
-                    <div>
-                      <h5 class="header-card-h2"><i class="fas fa-briefcase me-2"></i> Webdads2u</h5>
-                    </div>
-                    <div class="box-small">
-                      <div class="small">2024 – 2025</div>
-                    </div>
-                  </div>
-                  <p class="text-muted">WordPress Developer</p>
-                  <ul>
-                    <li>Developed mobile-optimized websites using HTML, CSS, and JavaScript for cross-device
-                      compatibility.</li>
-                    <li>Built responsive, high-performance UIs with React and Next.js.</li>
-                    <li>Created custom WordPress themes and plugins to enhance functionality and UX.</li>
-                  </ul>
-                  <hr>
-                </div>
-              </div>
-            </div>
-            <!-- <div class="" aria-hidden="true">
-              <div class="card-body">
-                <h5 class="card-title placeholder-glow">
-                  <span class="placeholder col-6"></span>
-                </h5>
-                <p class="card-text placeholder-glow">
-                <div class="placeholder col-12"></div><br>
-                <div class="placeholder col-4"></div><br>
-                <div class="placeholder col-4"></div><br>
-                <div class="placeholder col-12"></div><br>
-                <div class="placeholder col-8"></div><br>
-                </p>
-              </div>
-            </div> -->
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- project -->
-    <section class="container pro-section block" id="projects">
-      <h2 class="text-center pt-3 pb-3 about-header">My Project</h2>
-      <div class="row">
-        <div class="col-sm-12 heroSlider-fixed">
-          <div class="overlay">
-          </div>
-          <!-- Slider -->
-          <div class="slider slider-section responsive-slider">
-            <div class="hover14">
-              <!-- slider 01 -->
-              <figure class="slider-card">
-                <div class="slider-image">
-                  <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1749576301/app/virtual-mouse.png" alt="">
-                </div>
-                <div class="slider-contend">
-
-                  <div class="message-box">
-                    <h5 class="text-center">Hand Gesture Controlled Virtual Mouse</h5>
-                    <strong class="heading-helight">Project Description</strong>
-                    <p class="card-para m-0"> Developed a hand-gesture-based virtual mouse system using a camera for
-                      real-time control of clicks, drags, and scrolling.
-                      Built an intuitive GUI with Python’s Tkinter, featuring buttons, labels, and popup dialogs for
-                      alerts and user input.</p>
-                    <p class="m-0"><strong class="heading-helight">Software:</strong> PyCharm Community</p>
-                    <p class="m-0" style="display: flex; align-items: center; gap: 10px;">
-                      <strong class="heading-helight">Languages Used:</strong>
-
-                      <!-- Python Icon -->
-                      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
-                        alt="Python" title="Python" width="30">
-                    </p>
-
-                  </div>
-
-                </div>
-              </figure>
-            </div>
-            <div class="hover14">
-              <!-- slider 02 -->
-              <figure class="slider-card">
-                <div class="slider-image">
-                  <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1750357875/cd_lpx73t.jpg" alt="">
-                </div>
-                <div class="slider-contend">
-
-                  <div class="message-box">
-                    <h5 class="text-center">Personal Portfolio Website</h5>
-                    <strong class="heading-helight">Project Description</strong>
-                    <p class="card-para m-0"> Designed and developed a personal portfolio website using HTML, CSS, and
-                      JavaScript in Visual Studio Code. The website includes sections like About Me, Skills, Projects,
-                      and Contact, with a responsive layout optimized for desktop and mobile devices. The project
-                      highlights clean UI/UX design, semantic HTML, and modular CSS. </p>
-                    <p class="m-0"><strong class="heading-helight">Software:</strong>Visual Studio Code</p>
-                    <p class="m-0 d-flex align-items-center" style="gap: 10px;">
-                      <strong class="heading-helight">Languages Used:</strong>
-
-                      <!-- HTML Icon -->
-                      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML"
-                        title="HTML" width="30">
-
-                      <!-- CSS Icon -->
-                      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS"
-                        title="CSS" width="30">
-
-                      <!-- JavaScript Icon -->
-                      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
-                        alt="JavaScript" title="JavaScript" width="30">
-                    </p>
-
-
-                  </div>
-
-                </div>
-              </figure>
-
-            </div>
-
-            <div class="hover14">
-              <!-- slider 03 -->
-              <figure class="slider-card" aria-hidden="true">
-                <div class="slider-image">
-                  <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1750730392/Untitled_design_fwn39f.png"
-                    class="card-img-top placeholder" alt="...">
-                </div>
-                <div class="slider-contend">
-                  <div class="message-box">
-                    <h5 class="text-center placeholder-glow">
-                      <span class="placeholder col-6"></span>
-                    </h5>
-                    <strong class="heading-helight placeholder-glow">
-                      <span class="placeholder col-4"></span>
-                    </strong>
-                    <p class="card-para m-0 placeholder-glow"></p>
-                    <p class="m-0 placeholder-glow">
-                      <span class="placeholder col-5"></span>
-                    </p>
-                    <p class="m-0 placeholder-glow">
-                      <span class="placeholder col-3"></span>
-                    </p>
-                  </div>
-                </div>
-              </figure>
-            </div>
-
-
-            <div class="hover14">
-              <!-- slider 01 -->
-              <figure class="slider-card">
-                <div class="slider-image">
-                  <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1749576301/app/virtual-mouse.png" alt="">
-                </div>
-                <div class="slider-contend">
-
-                  <div class="message-box">
-                    <h5 class="text-center">Hand Gesture Controlled Virtual Mouse</h5>
-                    <strong class="heading-helight">Project Description</strong>
-                    <p class="card-para m-0"> Developed a hand-gesture-based virtual mouse system using a camera for
-                      real-time control of clicks, drags, and scrolling.
-                      Built an intuitive GUI with Python’s Tkinter, featuring buttons, labels, and popup dialogs for
-                      alerts and user input.</p>
-                    <p class="m-0"><strong class="heading-helight">Software:</strong> PyCharm Community</p>
-                    <p class="m-0 d-flex align-items-center" style="gap: 10px;">
-                      <strong class="heading-helight">Languages Used:</strong>
-
-                      <!-- Python Icon -->
-                      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
-                        alt="Python" title="Python" width="30">
-                    </p>
-
-                  </div>
-
-                </div>
-              </figure>
-
-            </div>
-            <div class="hover14">
-              <!-- slider 02 -->
-              <figure class="slider-card">
-                <div class="slider-image">
-                  <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1750357875/cd_lpx73t.jpg" alt="">
-                </div>
-                <div class="slider-contend">
-
-                  <div class="message-box">
-                    <h5 class="text-center">Personal Portfolio Website</h5>
-                    <strong class="heading-helight">Project Description</strong>
-                    <p class="card-para m-0"> Designed and developed a personal portfolio website using HTML, CSS, and
-                      JavaScript in Visual Studio Code. The website includes sections like About Me, Skills, Projects,
-                      and Contact, with a responsive layout optimized for desktop and mobile devices. The project
-                      highlights clean UI/UX design, semantic HTML, and modular CSS. </p>
-                    <p class="m-0"><strong class="heading-helight">Software:</strong>Visual Studio Code</p>
-                    <p class="m-0 d-flex align-items-center" style="gap: 10px;">
-                      <strong class="heading-helight">Languages Used:</strong>
-
-                      <!-- HTML Icon -->
-                      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML"
-                        title="HTML" width="30">
-
-                      <!-- CSS Icon -->
-                      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS"
-                        title="CSS" width="30">
-
-                      <!-- JavaScript Icon -->
-                      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
-                        alt="JavaScript" title="JavaScript" width="30">
-                    </p>
-
-
-                  </div>
-
-                </div>
-              </figure>
-
-            </div>
-
-            <div class="hover14">
-              <!-- slider 03 -->
-              <figure class="slider-card" aria-hidden="true">
-                <div class="slider-image">
-                  <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1750730392/Untitled_design_fwn39f.png"
-                    class="card-img-top placeholder" alt="...">
-                </div>
-                <div class="slider-contend">
-                  <div class="message-box">
-                    <h5 class="text-center placeholder-glow">
-                      <span class="placeholder col-6"></span>
-                    </h5>
-                    <strong class="heading-helight placeholder-glow">
-                      <span class="placeholder col-4"></span>
-                    </strong>
-                    <p class="card-para m-0 placeholder-glow"></p>
-                    <p class="m-0 placeholder-glow">
-                      <span class="placeholder col-5"></span>
-                    </p>
-                    <p class="m-0 placeholder-glow">
-                      <span class="placeholder col-3"></span>
-                    </p>
-                  </div>
-                </div>
-              </figure>
-            </div>
-
-
-
-
-          </div>
-          <!-- control arrows -->
-          <div class="next">
-            <span class="glyphicon glyphicon-chevron-right" aria-hidden="true">
-              <img src="https://img.icons8.com/?size=100&id=39776&format=png&color=000000" alt="" class="img-fluid p-2"
-                style="filter: invert(1); transition: filter 0.3s ease;" onmouseover="this.style.filter='invert(0)'"
-                onmouseout="this.style.filter='invert(1)'">
-
-          </div>
-          <div class="prev">
-            <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"><img
-                src="https://img.icons8.com/?size=100&id=39777&format=png&color=000000" alt="" class="img-fluid p-2"
-                style="filter: invert(1); transition: filter 0.3s ease;" onmouseover="this.style.filter='invert(0)'"
-                onmouseout="this.style.filter='invert(1)'">
-
-            </span>
-          </div>
-        </div>
-    </section>
-    <!-- contact -->
-    <section id="contact" class="contact-section">
-      <!-- Popup container -->
-      <div id="popup-message" style="display:none; padding: 10px; margin-top: 15px;" class=""></div>
-      <div class="container">
-        <div class="row shadow rounded  mt-5 mb-5 p-2 p-md-5 bg-from">
-          <h2 class="pt-2 pb-2 text-center about-header">Contact Us</h2>
-
-          <!-- Left: Contact Info -->
-          <div class="col-sm-12 col-md-6 contact-left d-flex flex-column justify-content-between align-self-center">
-            <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1749317762/app/ca6yag7tphn531iipoz4.png"
-              alt="">
-          </div>
-
-
-          <!-- Right: Contact Form -->
-          <div class="col-sm-12 col-md-6 message-from p-3 p-md-3 align-content-center">
-            <h4 class="mb-4">Send Us a Message</h4>
-
-            <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
-              <input type="hidden" name="access_key" value="921421f6-cd6f-4a66-a1a1-f638ed6d82ab">
-
-              <div class="row mb-3">
-                <div class="col" title="Enter your first name">
-                  <label class="form-label">First Name<span>*</span></label>
-                  <input type="text" class="form-control-input" name="first_name" placeholder="Enter your first name"
-                    required>
-                </div>
-                <div class="col" title="Enter your last name">
-                  <label class="form-label">Last Name<span>*</span></label>
-                  <input type="text" class="form-control-input" name="last_name" placeholder="Enter your last name"
-                    required>
-                </div>
-              </div>
-
-              <div class="row mb-3">
-                <div class="col-sm-12 col-md-6">
-                  <label class="form-label">Email Address<span>*</span></label>
-                  <input type="email" class="form-control-input" name="email" placeholder="Enter your email address"
-                    required>
-                </div>
-                <div class="col-sm-12 col-md-6">
-                  <label class="form-label">Phone Number</label>
-                  <input type="number" class="form-control-input" name="phone" placeholder="Enter your phone number">
-                </div>
-              </div>
-
-              <div class="mb-3" title="Maximum 1000 characters allowed">
-                <label class="form-label">Message<span>*</span></label>
-                <textarea class="form-control-input" name="message" rows="5" placeholder="Type your message here"
-                  required></textarea>
-                <small id="message-tooltip" class="tooltip-message">Your message must be under 1000 characters.</small>
-              </div>
-
-              <button type="submit" class="button-all">Submit</button>
-            </form>
-
-            <!-- Popup container -->
-            <div id="popup-message" style="display:none; padding: 10px; margin-top: 15px;"></div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-    <!-- footer section -->
-    <footer class="footer">
-      <div class="container-fluid">
-        <div class="row text-start">
-          <!-- Column 1 -->
-          <div class="col-md-4 mb-3">
-            <h5 class="highlight"><a href="#home">Sathish</a></h5>
-            <p>We are a creative agency offering modern web and design solutions. Let’s build something amazing
-              together.</p>
-          </div>
-          <!-- Column 2 -->
-          <div class="col-md-4 mb-3">
-            <h5>Quick Links</h5>
-            <ul class="list-unstyled">
-              <li><a href="#home" class="text-decoration-none">Home</a></li>
-              <li><a href="#about" class="text-decoration-none">About</a></li>
-              <li><a href="#skills" class="text-decoration-none">Skills</a></li>
-              <li><a href="#education" class="text-decoration-none">Education</a></li>
-              <li><a href="#projects" class="text-decoration-none">Projects</a></li>
-              <li><a href="#contact" class="text-decoration-none">Contact</a></li>
+        <!-- Sage GFX -->
+        <div class="timeline-item reveal">
+          <div class="timeline-icon"><i class="fa-solid fa-code"></i></div>
+          <div class="timeline-content">
+            <span class="timeline-date">Dec 2025 – Mar 2026</span>
+            <h3>Software Developer</h3>
+            <h4>Sage GFX Digital Solutions, Chennai</h4>
+            <ul>
+              <li>Developed responsive and dynamic web applications using React.js, Next.js, JavaScript, HTML5, and CSS3.</li>
+              <li>Engineered reusable UI components to improve code maintainability and development efficiency.</li>
+              <li>Developed and integrated RESTful APIs using Node.js, Express.js, and Django to support frontend-backend communication.</li>
+              <li>Worked with MySQL and PostgreSQL databases to manage application data.</li>
+              <li>Implemented responsive layouts and interactive interfaces across desktop, tablet, and mobile devices.</li>
+              <li>Optimized application functionality through debugging, functional testing, and performance improvements.</li>
+              <li>Collaborated with development teams to implement project requirements and deliver user-friendly software solutions.</li>
             </ul>
           </div>
-          <!-- Column 3 -->
-          <div class="col-md-4 mb-3">
-            <h5>Contact</h5>
-            <p class="mb-1">
-              Email:
-              <a href="mailto:sathishs292002@gmail.com" class="text-decoration-none">
-                sathishs292002@gmail.com
-              </a>
-            </p>
+        </div>
 
-            <p>
-              Location:
-              <a href="3  https://maps.app.goo.gl/rpPE9YTsq6jPyTRM8" target="_blank" class="text-decoration-none">
-                No.59, Sakthi Street, Periyar 2nd Cross Street, Srinivasa Nagar, Padi, Chennai - 50.
-              </a>
-            </p>
+        <!-- Webdads2u -->
+        <div class="timeline-item reveal">
+          <div class="timeline-icon"><i class="fa-brands fa-wordpress"></i></div>
+          <div class="timeline-content">
+            <span class="timeline-date">May 2024 – Apr 2025</span>
+            <h3>WordPress Developer</h3>
+            <h4>Webdads2u, Chennai</h4>
+            <ul>
+              <li>Developed and maintained responsive, SEO-friendly websites using WordPress, HTML5, CSS3, and JavaScript.</li>
+              <li>Customized WordPress themes and plugins to meet business and project requirements.</li>
+              <li>Built interactive frontend interfaces using React.js and Next.js.</li>
+              <li>Enhanced website navigation, functionality, responsiveness, and overall user experience.</li>
+              <li>Ensured cross-browser compatibility and mobile-friendly website layouts.</li>
+              <li>Diagnosed and resolved website issues through functional testing, debugging, and maintenance.</li>
+              <li>Collaborated with development teams to deliver reliable website solutions.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- BCA -->
+        <div class="timeline-item reveal">
+          <div class="timeline-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2019 – 2024</span>
+            <h3>Bachelor of Computer Applications (BCA)</h3>
+            <h4>Dr. M.G.R. Educational and Research Institute, Chennai</h4>
+            <p>Focused on web development, databases, and software engineering fundamentals.</p>
+          </div>
+        </div>
+
+        <!-- HSC -->
+        <div class="timeline-item reveal">
+          <div class="timeline-icon"><i class="fa-solid fa-school"></i></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2020 – 2021</span>
+            <h3>Higher Secondary Certificate (HSC)</h3>
+            <h4>Christ Matriculation &amp; Higher Secondary School, Chennai</h4>
+          </div>
+        </div>
+
+        <!-- SSLC -->
+        <div class="timeline-item reveal">
+          <div class="timeline-icon"><i class="fa-solid fa-book"></i></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2018 – 2019</span>
+            <h3>Secondary School Leaving Certificate (SSLC)</h3>
+            <h4>Christ Matriculation &amp; Higher Secondary School, Chennai</h4>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section projects" id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">04 — Projects</span>
+        <h2 class="section-title">Selected <span class="gradient-text">work</span></h2>
+      </div>
+
+      <!-- Featured: Jasmine's Beauty Lounge -->
+      <div class="project-featured reveal">
+        <div class="project-featured-img">
+          <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1750357875/cd_lpx73t.jpg"
+               alt="Jasmine's Beauty Lounge website" loading="lazy" />
+          <div class="project-featured-overlay">
+            <span class="project-tag featured">⭐ Featured</span>
+            <span class="project-tag">Contract</span>
+          </div>
+        </div>
+        <div class="project-featured-body">
+          <div class="project-featured-meta">
+            <span class="timeline-date current">Oct 2026 – Present</span>
+          </div>
+          <h3>Jasmine's Beauty Lounge</h3>
+          <p class="project-featured-desc">
+            A modern, responsive business website for a premium beauty salon. Built with
+            React.js using a component-based architecture, dedicated service pages, and
+            SEO-friendly content structure — fully optimized across desktop, tablet, and
+            mobile devices.
+          </p>
+          <ul class="project-featured-points">
+            <li>Developed a responsive business website using React.js and component-based architecture.</li>
+            <li>Designed reusable UI components and dedicated service pages to showcase salon services and beauty treatments.</li>
+            <li>Implemented responsive navigation and SEO-friendly content structures.</li>
+            <li>Optimized website layouts for desktop, tablet, and mobile devices.</li>
+          </ul>
+          <div class="project-tech">
+            <span>React.js</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Other Projects -->
+      <div class="project-grid">
+        <article class="project-card reveal">
+          <div class="project-img">
+            <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1749576301/app/virtual-mouse.png"
+                 alt="Hand Gesture Virtual Mouse" loading="lazy" />
+            <div class="project-overlay">
+              <span class="project-tag">Python</span>
+              <span class="project-tag">AI</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <h3>Hand Gesture Virtual Mouse</h3>
+            <p>A webcam-based virtual mouse using hand gesture recognition for click, drag, and scroll — with an intuitive Tkinter GUI.</p>
+            <div class="project-tech">
+              <span>Python</span><span>Tkinter</span><span>OpenCV</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-img">
+            <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1750357875/cd_lpx73t.jpg"
+                 alt="Personal Portfolio Website" loading="lazy" />
+            <div class="project-overlay">
+              <span class="project-tag">Web</span>
+              <span class="project-tag">Portfolio</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <h3>Personal Portfolio</h3>
+            <p>Responsive portfolio with smooth animations, clean UI, and modular CSS — optimized for desktop and mobile.</p>
+            <div class="project-tech">
+              <span>HTML</span><span>CSS</span><span>JavaScript</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-img">
+            <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1750730392/Untitled_design_fwn39f.png"
+                 alt="Coming Soon" loading="lazy" />
+            <div class="project-overlay">
+              <span class="project-tag">Soon</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <h3>More Coming Soon</h3>
+            <p>Currently building full-stack applications with React, Node.js, and PostgreSQL. Stay tuned.</p>
+            <div class="project-tech"><span>React</span><span>Node</span><span>PostgreSQL</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">05 — Contact</span>
+        <h2 class="section-title">Let's build something <span class="gradient-text">amazing</span></h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <p class="contact-lead">Have a project in mind? Want to collaborate? Just want to say hi? My inbox is open.</p>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fa-regular fa-envelope"></i></div>
+            <div>
+              <span>Email</span>
+              <a href="mailto:sathishs292002@gmail.com">sathishs292002@gmail.com</a>
+            </div>
           </div>
 
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+            <div>
+              <span>Phone</span>
+              <a href="tel:+918807873727">+91 88078 73727</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <span>Location</span>
+              <p>Chennai, Tamil Nadu, India</p>
+            </div>
+          </div>
+
+          <div class="contact-socials">
+            <a href="https://www.linkedin.com/in/sathish292002/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="mailto:sathishs292002@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+          </div>
         </div>
-        <hr class="border-light" />
-        <p>&copy; <span id="year"></span> <span class="highlight">Sathish</span>. All rights reserved.</p>
+
+        <form class="contact-form reveal" id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <input type="hidden" name="access_key" value="921421f6-cd6f-4a66-a1a1-f638ed6d82ab" />
+          <input type="checkbox" name="botcheck" class="hidden-bot" style="display:none" />
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name <span>*</span></label>
+              <input type="text" id="firstName" name="first_name" placeholder="John" required />
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name <span>*</span></label>
+              <input type="text" id="lastName" name="last_name" placeholder="Doe" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email <span>*</span></label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message <span>*</span></label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required maxlength="1000"></textarea>
+            <small class="char-count"><span id="charCount">0</span> / 1000</small>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+            <span class="btn-text">Send Message</span>
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
       </div>
-    </footer>
-    <!-- end -->
-    <div class="progress-wrap cursor-pointer active-progress">
-      <svg class="progress-circle" width="100%" height="100%" viewBox="0 0 100 100">
-        <path d="M50,1 a49,49 0 1,1 0,98 a49,49 0 1,1 0,-98" stroke="#7c3aed" stroke-width="2" fill="none" />
-        <path class="progress-path" d="M50,1 a49,49 0 1,1 0,98 a49,49 0 1,1 0,-98" stroke="#fff" stroke-width="3"
-          fill="none" />
-
-      </svg>
-      <!-- <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1747336623/app/q9zjgkyrqx7jnhh6ulud.svg" alt="" class="" style="width: 50px; height: 50px; filter: invert(1);"> -->
     </div>
+  </section>
 
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#home" class="nav-logo">
+            <span class="logo-mark">S</span>
+            <span class="logo-text">Sathish<span class="dot">.</span></span>
+          </a>
+          <p>Building fast, responsive, user-centric web experiences — one line of code at a time.</p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Explore</h5>
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+        </div>
+
+        <div class="footer-col">
+          <h5>Connect</h5>
+          <a href="https://www.linkedin.com/in/sathish292002/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:sathishs292002@gmail.com">Email</a>
+        </div>
+
+        <div class="footer-col">
+          <h5>Location</h5>
+          <p>Chennai, Tamil Nadu, India</p>
+          <p class="muted">Available for remote &amp; onsite</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> <strong>Sathish</strong>. All rights reserved.</p>
+        <p class="built-with">Built with ❤️ &amp; clean code</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg class="progress-ring" width="56" height="56">
+      <circle class="progress-ring-circle" stroke="#7c3aed" stroke-width="3" fill="transparent" r="25" cx="28" cy="28" />
+    </svg>
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">
+    <div class="toast-icon"></div>
+    <div class="toast-content">
+      <strong class="toast-title"></strong>
+      <p class="toast-message"></p>
+    </div>
   </div>
 
   <script src="script.js"></script>
-
-  <!-- Bootstrap Bundle JS (includes Popper.js needed for offcanvas) -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script type="module" src="https://unpkg.com/@splinetool/viewer@1.10.4/build/spline-viewer.js"></script>
-
-
 </body>
-
-
 </html>
-
-
