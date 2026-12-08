@@ -600,8 +600,6 @@ textarea:focus-visible {
   font-family: var(--font-head);
   font-size: clamp(2.4rem, 5.5vw, 4rem);
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
   margin-bottom: 24px;
 }
 
@@ -620,6 +618,10 @@ textarea:focus-visible {
   -webkit-text-fill-color: transparent;
   animation: hueShift 6s ease-in-out infinite;
   background-size: 200% 200%;
+}
+
+.line.line-2{
+  height: 220px !important;
 }
 
 @keyframes hueShift {
