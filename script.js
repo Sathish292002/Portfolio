@@ -1,514 +1,283 @@
-"use strict";
+'use strict';
 
-document.addEventListener("DOMContentLoaded", () => {
-  /* PRELOADER */
-  const preloader = document.getElementById("preloader");
-  window.addEventListener("load", () => {
-    setTimeout(() => {
-      preloader.classList.add("hide");
-      document.body.classList.add("loaded");
-      initReveal();
-    }, 1400);
-  });
-  setTimeout(() => {
-    if (preloader && !preloader.classList.contains("hide")) {
-      preloader.classList.add("hide");
-      initReveal();
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const fine = matchMedia('(hover: hover) and (pointer: fine)');
+const desktop = matchMedia('(min-width: 1025px)');
+const root = document.documentElement;
+root.classList.add('js');
+
+function initNavigation() {
+  const toggle = $('#navToggle');
+  const menu = $('#mobileMenu');
+  const backdrop = $('#menuBackdrop');
+  const main = $('#main');
+  const footer = $('.footer');
+  const desktopNav = $('#navLinks');
+  const resume = $('.nav-actions .btn');
+  let open = false;
+  const setMenu = (next, restoreFocus = false) => {
+    if (next === open) return;
+    open = next;
+    toggle.classList.toggle('active', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.classList.toggle('open', open);
+    menu.inert = !open;
+    backdrop.hidden = !open;
+    main.inert = footer.inert = desktopNav.inert = resume.inert = open;
+    document.body.classList.toggle('menu-open', open);
+    if (open) $('.mobile-link', menu)?.focus();
+    else if (restoreFocus) toggle.focus();
+  };
+  toggle.addEventListener('click', () => setMenu(!open, true));
+  backdrop.addEventListener('click', () => setMenu(false, true));
+  $$('.mobile-link', menu).forEach(link => link.addEventListener('click', () => {
+    setMenu(false);
+    const target = document.getElementById(link.hash.slice(1));
+    if (target) { target.tabIndex = -1; target.focus({preventScroll:true}); }
+  }));
+  document.addEventListener('keydown', event => {
+    if (!open) return;
+    if (event.key === 'Escape') { event.preventDefault(); setMenu(false, true); }
+    if (event.key === 'Tab') {
+      const nodes = [toggle, ...$$('a[href]', menu)];
+      const current = nodes.indexOf(document.activeElement);
+      if (event.shiftKey && current <= 0) { event.preventDefault(); nodes.at(-1).focus(); }
+      else if (!event.shiftKey && (current === nodes.length - 1 || current < 0)) { event.preventDefault(); nodes[0].focus(); }
     }
-  }, 4000);
+  });
+  desktop.addEventListener('change', e => { if (e.matches && open) { setMenu(false); $('.nav-link.active')?.focus(); } });
+}
 
-  /* =========================================================
-     ENHANCED CUSTOM CURSOR — dot + ring + trail + click states
-     ========================================================= */
-  const cursorDot = document.querySelector(".cursor-dot");
-  const cursorRing = document.querySelector(".cursor-ring");
-  const trails = document.querySelectorAll(".cursor-trail");
-  const isFinePointer = window.matchMedia(
-    "(hover: hover) and (pointer: fine)",
-  ).matches;
-
-  if (isFinePointer && cursorDot && cursorRing) {
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
-    let ringX = mouseX,
-      ringY = mouseY;
-    const trailPositions = Array.from(trails).map(() => ({
-      x: mouseX,
-      y: mouseY,
-    }));
-
-    document.addEventListener("mousemove", (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      cursorDot.style.left = `${mouseX}px`;
-      cursorDot.style.top = `${mouseY}px`;
-
-      // Activate trails
-      trails.forEach((t) => t.classList.add("active"));
-    });
-
-    // Smooth ring follow + trail follow
-    function animateCursor() {
-      ringX += (mouseX - ringX) * 0.18;
-      ringY += (mouseY - ringY) * 0.18;
-      cursorRing.style.left = `${ringX}px`;
-      cursorRing.style.top = `${ringY}px`;
-
-      let prevX = ringX,
-        prevY = ringY;
-      trails.forEach((trail, i) => {
-        const pos = trailPositions[i];
-        pos.x += (prevX - pos.x) * 0.35;
-        pos.y += (prevY - pos.y) * 0.35;
-        trail.style.left = `${pos.x}px`;
-        trail.style.top = `${pos.y}px`;
-        prevX = pos.x;
-        prevY = pos.y;
+function initScroll() {
+  const progress = $('.scroll-progress');
+  const nav = $('#nav');
+  const back = $('#backToTop');
+  const circle = $('.progress-ring-circle');
+  const links = $$('.nav-link, .mobile-link');
+  const sections = $$('main > section[id]');
+  const circumference = 2 * Math.PI * 25;
+  circle.style.strokeDasharray = String(circumference);
+  let queued = false;
+  let activeId = '';
+  function update() {
+    queued = false;
+    const y = window.scrollY;
+    const range = Math.max(0, root.scrollHeight - window.innerHeight);
+    const ratio = range ? Math.min(1, Math.max(0, y / range)) : 0;
+    progress.style.transform = `scaleX(${ratio})`;
+    circle.style.strokeDashoffset = String(circumference * (1 - ratio));
+    nav.classList.toggle('scrolled', y > 40);
+    back.hidden = y <= 400;
+    back.classList.toggle('visible', y > 400);
+    let current = sections[0]?.id;
+    for (const section of sections) if (section.getBoundingClientRect().top <= 150) current = section.id;
+    if (range > 0 && y >= range - 2) current = sections.at(-1)?.id;
+    if (current !== activeId) {
+      activeId = current;
+      links.forEach(link => {
+        const active = link.hash === `#${current}`;
+        link.classList.toggle('active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
       });
-
-      requestAnimationFrame(animateCursor);
     }
-    animateCursor();
-
-    // Hover targets
-    const hoverTargets =
-      "a, button, .skill-card, .project-card, .project-featured, input, textarea, .tab-btn, .nav-logo";
-    document.querySelectorAll(hoverTargets).forEach((el) => {
-      el.addEventListener("mouseenter", () =>
-        cursorRing.classList.add("hover"),
-      );
-      el.addEventListener("mouseleave", () =>
-        cursorRing.classList.remove("hover"),
-      );
-    });
-
-    // Text-field state
-    document.querySelectorAll("input, textarea").forEach((el) => {
-      el.addEventListener("mouseenter", () => cursorRing.classList.add("text"));
-      el.addEventListener("mouseleave", () =>
-        cursorRing.classList.remove("text"),
-      );
-    });
-
-    // Click state
-    document.addEventListener("mousedown", () =>
-      cursorRing.classList.add("click"),
-    );
-    document.addEventListener("mouseup", () =>
-      cursorRing.classList.remove("click"),
-    );
-
-    // Hide when leaving window
-    document.addEventListener("mouseleave", () => {
-      cursorDot.style.opacity = "0";
-      cursorRing.style.opacity = "0";
-    });
-    document.addEventListener("mouseenter", () => {
-      cursorDot.style.opacity = "1";
-      cursorRing.style.opacity = "1";
-    });
   }
+  const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('resize', schedule, {passive:true});
+  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
+  back.addEventListener('click', () => {
+    const home = $('#home'); home.tabIndex = -1; home.focus({preventScroll:true});
+    window.scrollTo({top:0, behavior: reduced.matches || root.classList.contains('motion-paused') ? 'instant' : 'smooth'});
+  });
+  update();
+}
 
-  /* SCROLL PROGRESS */
-  const scrollProgress = document.querySelector(".scroll-progress");
-  function updateScrollProgress() {
-    const scrollTop = window.scrollY;
-    const docHeight =
-      document.documentElement.scrollHeight - window.innerHeight;
-    const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-    if (scrollProgress) scrollProgress.style.width = `${percent}%`;
-  }
-
-  /* NAV SCROLL + ACTIVE LINK */
-  const nav = document.getElementById("nav");
-  const navLinks = document.querySelectorAll(".nav-link");
-  const sections = document.querySelectorAll("section[id]");
-
-  function updateNav() {
-    if (window.scrollY > 40) nav.classList.add("scrolled");
-    else nav.classList.remove("scrolled");
-
-    const scrollPos = window.scrollY + 120;
-    sections.forEach((sec) => {
-      const top = sec.offsetTop;
-      const bottom = top + sec.offsetHeight;
-      const id = sec.getAttribute("id");
-      if (scrollPos >= top && scrollPos < bottom) {
-        navLinks.forEach((link) => {
-          link.classList.toggle(
-            "active",
-            link.getAttribute("href") === `#${id}`,
-          );
-        });
-      }
+function initTabs() {
+  const bar = $('#skillTabs');
+  const tabs = $$('.tab-btn', bar);
+  const panels = $$('.tab-panel');
+  bar.setAttribute('role','tablist');
+  bar.hidden = false;
+  tabs.forEach(tab => {
+    tab.setAttribute('role','tab');
+    tab.setAttribute('aria-controls', `panel-${tab.dataset.tab}`);
+  });
+  panels.forEach(panel => {
+    panel.setAttribute('role','tabpanel');
+    panel.setAttribute('aria-labelledby', `tab-${panel.dataset.panel}`);
+    panel.tabIndex = 0;
+  });
+  function activate(index, focus = false) {
+    tabs.forEach((tab, i) => {
+      const selected = i === index;
+      tab.classList.toggle('active', selected);
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      const panel = document.getElementById(tab.getAttribute('aria-controls'));
+      panel.hidden = !selected;
+      panel.classList.toggle('active', selected);
     });
+    if (focus) tabs[index].focus();
   }
-
-  /* MOBILE MENU */
-  const navToggle = document.getElementById("navToggle");
-  const mobileMenu = document.getElementById("mobileMenu");
-  const mobileLinks = document.querySelectorAll(".mobile-link");
-
-  if (navToggle && mobileMenu) {
-    navToggle.addEventListener("click", () => {
-      const isOpen = navToggle.classList.toggle("active");
-      mobileMenu.classList.toggle("open");
-      navToggle.setAttribute("aria-expanded", isOpen);
-      document.body.style.overflow = isOpen ? "hidden" : "";
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => activate(index));
+    tab.addEventListener('keydown', e => {
+      const next = {ArrowRight:(index+1)%tabs.length, ArrowLeft:(index-1+tabs.length)%tabs.length, Home:0, End:tabs.length-1}[e.key];
+      if (next !== undefined) { e.preventDefault(); activate(next, true); }
     });
+  });
+  activate(0);
+}
 
-    mobileLinks.forEach((link) => {
-      link.addEventListener("click", () => {
-        navToggle.classList.remove("active");
-        mobileMenu.classList.remove("open");
-        navToggle.setAttribute("aria-expanded", "false");
-        document.body.style.overflow = "";
+function initMarquee() {
+  const track = $('#marqueeTrack');
+  const items = ['React','JavaScript','Next.js','Node.js','Python','WordPress','Figma','Git','HTML5','CSS3','MySQL'];
+  const group = document.createElement('div');
+  group.className = 'marquee-group';
+  items.forEach(text => { const item = document.createElement('span'); item.className = 'marquee-item'; item.textContent = text; group.append(item); });
+  track.append(group, group.cloneNode(true));
+}
+
+function initMotion() {
+  const button = $('#motionToggle');
+  const type = $('#typewriter');
+  const words = ['modern web apps','responsive UIs','React experiences','clean interfaces','performant sites'];
+  const reveals = $$('.reveal');
+  const hero = $('.hero');
+  const spotlight = $('.hero-spotlight');
+  const card = $('#heroCard');
+  const dot = $('.cursor-dot');
+  const ring = $('.cursor-ring');
+  let timer, observer, userPaused = false, word = 0, char = words[0].length, deleting = true;
+  let pointerFrame = 0, mouse = {x:0,y:0};
+  try { userPaused = localStorage.getItem('portfolio-motion') === 'paused'; } catch {}
+  const paused = () => reduced.matches || userPaused;
+  const canAnimate = () => !paused() && !document.hidden;
+  const pointerEnabled = () => canAnimate() && fine.matches;
+  function typeNext() {
+    if (!canAnimate()) return;
+    const text = words[word];
+    char += deleting ? -1 : 1;
+    type.textContent = text.slice(0, char);
+    let delay = deleting ? 40 : 70;
+    if (deleting && char === 0) { deleting = false; word = (word + 1) % words.length; delay = 250; }
+    else if (!deleting && char === text.length) { deleting = true; delay = 1700; }
+    timer = setTimeout(typeNext, delay);
+  }
+  function resetPointer() {
+    cancelAnimationFrame(pointerFrame); pointerFrame = 0;
+    root.classList.remove('pointer-active');
+    card.style.transform = '';
+    ring.classList.remove('hover');
+  }
+  function apply() {
+    clearTimeout(timer);
+    observer?.disconnect();
+    root.classList.toggle('motion-paused', paused());
+    button.hidden = reduced.matches;
+    button.setAttribute('aria-pressed', String(userPaused));
+    button.textContent = userPaused ? 'Resume animations' : 'Pause animations';
+    if (!pointerEnabled()) resetPointer();
+    if (paused()) { type.textContent = words[0]; word = 0; char = words[0].length; deleting = true; }
+    if (canAnimate()) timer = setTimeout(typeNext, 1400);
+    if (!paused() && 'IntersectionObserver' in window) {
+      observer = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.remove('reveal-pending'); entry.target.dataset.revealed = 'true'; observer.unobserve(entry.target); }
+      }), {threshold:0.06});
+      reveals.forEach(el => {
+        if (el.getBoundingClientRect().top > innerHeight && !el.dataset.revealed) { el.classList.add('reveal-pending'); observer.observe(el); }
+        else { el.classList.remove('reveal-pending'); el.dataset.revealed = 'true'; }
       });
-    });
+    } else reveals.forEach(el => el.classList.remove('reveal-pending'));
   }
+  button.addEventListener('click', () => { userPaused = !userPaused; try { localStorage.setItem('portfolio-motion', userPaused ? 'paused' : 'running'); } catch {} apply(); });
+  reduced.addEventListener('change', apply);
+  fine.addEventListener('change', apply);
+  document.addEventListener('visibilitychange', apply);
+  document.addEventListener('pointermove', e => {
+    if (!pointerEnabled() || e.pointerType !== 'mouse') return;
+    mouse = {x:e.clientX,y:e.clientY};
+    root.classList.add('pointer-active');
+    ring.classList.toggle('hover', !!e.target.closest('a, button'));
+    if (!pointerFrame) pointerFrame = requestAnimationFrame(() => {
+      pointerFrame = 0;
+      const transform = `translate3d(${mouse.x}px, ${mouse.y}px, 0) translate(-50%, -50%)`;
+      dot.style.transform = ring.style.transform = transform;
+    });
+  }, {passive:true});
+  root.addEventListener('pointerleave', resetPointer);
+  hero.addEventListener('pointermove', e => {
+    if (!pointerEnabled()) return;
+    const r = hero.getBoundingClientRect();
+    spotlight.style.setProperty('--mx', `${(e.clientX-r.left)/r.width*100}%`);
+    spotlight.style.setProperty('--my', `${(e.clientY-r.top)/r.height*100}%`);
+  }, {passive:true});
+  card.addEventListener('pointermove', e => {
+    if (!pointerEnabled()) return;
+    const r = card.getBoundingClientRect();
+    card.style.transform = `perspective(1000px) rotateY(${((e.clientX-r.left)/r.width-.5)*10}deg) rotateX(${((e.clientY-r.top)/r.height-.5)*-10}deg)`;
+  }, {passive:true});
+  card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+  apply();
+}
 
-  /* TYPEWRITER */
-  const typewriter = document.getElementById("typewriter");
-  if (typewriter) {
-    const words = [
-      "modern web apps",
-      "responsive UIs",
-      "React experiences",
-      "clean interfaces",
-      "performant sites",
-    ];
-    let wordIdx = 0,
-      charIdx = 0,
-      deleting = false;
-
-    function typeLoop() {
-      const word = words[wordIdx];
-      if (!deleting) {
-        typewriter.textContent = word.substring(0, charIdx + 1);
-        charIdx++;
-        if (charIdx === word.length) {
-          deleting = true;
-          setTimeout(typeLoop, 1800);
-          return;
-        }
-        setTimeout(typeLoop, 80);
-      } else {
-        typewriter.textContent = word.substring(0, charIdx - 1);
-        charIdx--;
-        if (charIdx === 0) {
-          deleting = false;
-          wordIdx = (wordIdx + 1) % words.length;
-          setTimeout(typeLoop, 300);
-          return;
-        }
-        setTimeout(typeLoop, 45);
-      }
+function initContact() {
+  const form = $('#contactForm');
+  const button = $('#submitBtn');
+  const text = $('.btn-text', button);
+  const message = $('#message');
+  const count = $('#charCount');
+  const status = $('#formStatus');
+  const fields = $$('input[required], textarea[required]', form);
+  const updateCount = () => { count.textContent = String(message.value.length); };
+  message.addEventListener('input', updateCount);
+  updateCount();
+  let sending = false;
+  fields.forEach(field => field.addEventListener('input', () => {
+    field.setCustomValidity(''); field.removeAttribute('aria-invalid'); field.classList.remove('error');
+  }));
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (sending) return;
+    fields.forEach(field => {
+      field.value = field.value.trim();
+      field.setCustomValidity(field.value ? '' : 'Please complete this field.');
+      field.classList.toggle('error', !field.validity.valid);
+      if (!field.validity.valid) field.setAttribute('aria-invalid','true');
+      else field.removeAttribute('aria-invalid');
+    });
+    updateCount();
+    if (!form.reportValidity()) return;
+    sending = true; button.disabled = true; button.classList.add('loading'); text.textContent = 'Sending';
+    form.setAttribute('aria-busy','true');
+    status.className = 'form-status'; status.textContent = 'Sending your message…';
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+      const data = new FormData(form);
+      data.set('name', `${$('#firstName').value} ${$('#lastName').value}`);
+      const response = await fetch(form.action, {method:'POST', body:data, headers:{Accept:'application/json'}, signal:controller.signal});
+      const result = await response.json();
+      if (!response.ok || result.success !== true) throw new Error('Submission rejected');
+      status.className = 'form-status success'; status.textContent = 'Message sent successfully. Thank you for reaching out!';
+      form.reset(); updateCount();
+    } catch (error) {
+      status.className = 'form-status error';
+      status.textContent = error.name === 'AbortError' ? 'The request timed out. Check your connection before trying again.' : 'Unable to send your message. Please try again or contact me by email.';
+    } finally {
+      clearTimeout(timeout); sending = false; button.disabled = false; button.classList.remove('loading'); text.textContent = 'Send Message'; form.removeAttribute('aria-busy');
     }
-    typeLoop();
-  }
-
-  /* MARQUEE */
-  const marqueeTrack = document.getElementById("marqueeTrack");
-  if (marqueeTrack) {
-    const items = [
-      { icon: "fa-brands fa-react", label: "React" },
-      { icon: "fa-brands fa-js", label: "JavaScript" },
-      { icon: "fa-brands fa-node-js", label: "Node.js" },
-      { icon: "fa-brands fa-python", label: "Python" },
-      { icon: "fa-brands fa-wordpress", label: "WordPress" },
-      { icon: "fa-brands fa-figma", label: "Figma" },
-      { icon: "fa-brands fa-git-alt", label: "Git" },
-      { icon: "fa-brands fa-html5", label: "HTML5" },
-      { icon: "fa-brands fa-css3-alt", label: "CSS3" },
-      { icon: "fa-solid fa-database", label: "MySQL" },
-    ];
-    const buildItem = (item) =>
-      `<div class="marquee-item"><i class="${item.icon}"></i> ${item.label}</div>`;
-    marqueeTrack.innerHTML =
-      items.map(buildItem).join("") + items.map(buildItem).join("");
-  }
-
-  /* SKILLS TABS */
-  const tabBtns = document.querySelectorAll(".tab-btn");
-  const tabPanels = document.querySelectorAll(".tab-panel");
-
-  tabBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const tab = btn.dataset.tab;
-      tabBtns.forEach((b) => b.classList.remove("active"));
-      tabPanels.forEach((p) => p.classList.remove("active"));
-      btn.classList.add("active");
-      const panel = document.querySelector(`[data-panel="${tab}"]`);
-      if (panel) {
-        panel.classList.add("active");
-        panel
-          .querySelectorAll(".skill-card")
-          .forEach((card, i) => card.style.setProperty("--i", i));
-      }
-    });
   });
+}
 
-  /* REVEAL */
-  let revealObserver;
-  function initReveal() {
-    const reveals = document.querySelectorAll(".reveal");
-    if (revealObserver) revealObserver.disconnect();
-    revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -60px 0px" },
-    );
-    reveals.forEach((el) => revealObserver.observe(el));
-  }
-
-  /* =========================================================
-     HERO SPOTLIGHT — mouse-tracked gradient (enhancement)
-     ========================================================= */
-  const hero = document.querySelector(".hero");
-  const heroSpotlight = document.querySelector(".hero-spotlight");
-  if (hero && heroSpotlight) {
-    hero.addEventListener("mousemove", (e) => {
-      const rect = hero.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 100;
-      const y = ((e.clientY - rect.top) / rect.height) * 100;
-      heroSpotlight.style.setProperty("--mx", `${x}%`);
-      heroSpotlight.style.setProperty("--my", `${y}%`);
-    });
-  }
-
-  /* =========================================================
-     HERO 3D CARD TILT — subtle mouse parallax
-     ========================================================= */
-  const heroCard = document.getElementById("heroCard");
-  if (heroCard && isFinePointer) {
-    heroCard.addEventListener("mousemove", (e) => {
-      const rect = heroCard.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width;
-      const y = (e.clientY - rect.top) / rect.height;
-      const rotY = (x - 0.5) * 12;
-      const rotX = (y - 0.5) * -12;
-      heroCard.style.transform = `rotateY(${rotY}deg) rotateX(${rotX}deg)`;
-    });
-    heroCard.addEventListener("mouseleave", () => {
-      heroCard.style.transform = "";
-    });
-  }
-
-  /* =========================================================
-     MAGNETIC BUTTONS — subtle pull toward cursor
-     ========================================================= */
-  document.querySelectorAll(".btn-magnetic").forEach((btn) => {
-    btn.addEventListener("mousemove", (e) => {
-      const rect = btn.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-      btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
-    });
-    btn.addEventListener("mouseleave", () => {
-      btn.style.transform = "";
-    });
-  });
-
-  /* CONTACT FORM */
-  const form = document.getElementById("contactForm");
-  const submitBtn = document.getElementById("submitBtn");
-  const toast = document.getElementById("toast");
-  const charCount = document.getElementById("charCount");
-  const messageField = document.getElementById("message");
-
-  if (messageField && charCount) {
-    messageField.addEventListener("input", () => {
-      charCount.textContent = messageField.value.length;
-    });
-  }
-
-  function showToast(type, title, message) {
-    if (!toast) return;
-    const icon = type === "success" ? "✓" : type === "error" ? "✕" : "!";
-    toast.className = `toast ${type}`;
-    toast.querySelector(".toast-icon").textContent = icon;
-    toast.querySelector(".toast-title").textContent = title;
-    toast.querySelector(".toast-message").textContent = message;
-    setTimeout(() => toast.classList.add("show"), 50);
-    clearTimeout(toast._timer);
-    toast._timer = setTimeout(() => {
-      toast.classList.remove("show");
-    }, 4500);
-  }
-
-  if (form) {
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const firstName = form.first_name.value.trim();
-      const lastName = form.last_name.value.trim();
-      const email = form.email.value.trim();
-      const message = form.message.value.trim();
-
-      if (!firstName || !lastName || !email || !message) {
-        showToast(
-          "warning",
-          "Missing fields",
-          "Please fill in all required fields.",
-        );
-        highlightEmpty();
-        return;
-      }
-
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showToast(
-          "error",
-          "Invalid email",
-          "Please enter a valid email address.",
-        );
-        form.email.classList.add("error");
-        return;
-      }
-
-      if (message.length > 1000) {
-        showToast(
-          "warning",
-          "Too long",
-          "Message must be under 1000 characters.",
-        );
-        return;
-      }
-
-      submitBtn.classList.add("loading");
-      submitBtn.disabled = true;
-      submitBtn.querySelector(".btn-text").textContent = "Sending";
-
-      try {
-        const formData = new FormData(form);
-        const res = await fetch(form.action, {
-          method: "POST",
-          body: formData,
-          headers: { Accept: "application/json" },
-        });
-        const data = await res.json();
-        if (data.success) {
-          showToast(
-            "success",
-            "Message sent!",
-            "Thanks for reaching out. I'll get back to you soon.",
-          );
-          form.reset();
-          if (charCount) charCount.textContent = "0";
-        } else {
-          showToast(
-            "error",
-            "Failed to send",
-            data.message || "Something went wrong. Please try again.",
-          );
-        }
-      } catch (err) {
-        showToast(
-          "error",
-          "Network error",
-          "Please check your connection and try again.",
-        );
-      } finally {
-        submitBtn.classList.remove("loading");
-        submitBtn.disabled = false;
-        submitBtn.querySelector(".btn-text").textContent = "Send Message";
-      }
-    });
-  }
-
-  function highlightEmpty() {
-    ["first_name", "last_name", "email", "message"].forEach((name) => {
-      const field = form.querySelector(`[name="${name}"]`);
-      if (field && !field.value.trim()) field.classList.add("error");
-      else if (field) field.classList.remove("error");
-    });
-  }
-
-  if (form) {
-    form.querySelectorAll("input, textarea").forEach((input) => {
-      input.addEventListener("input", () => input.classList.remove("error"));
-    });
-  }
-
-  /* BACK TO TOP */
-  const backToTop = document.getElementById("backToTop");
-  const progressCircle = document.querySelector(".progress-ring-circle");
-
-  if (backToTop && progressCircle) {
-    const radius = progressCircle.r.baseVal.value;
-    const circumference = 2 * Math.PI * radius;
-    progressCircle.style.strokeDasharray = circumference;
-    progressCircle.style.strokeDashoffset = circumference;
-
-    function updateBackToTop() {
-      const scrollTop = window.scrollY;
-      const docHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? scrollTop / docHeight : 0;
-      progressCircle.style.strokeDashoffset = circumference * (1 - progress);
-      if (scrollTop > 400) backToTop.classList.add("visible");
-      else backToTop.classList.remove("visible");
-    }
-
-    backToTop.addEventListener("click", () =>
-      window.scrollTo({ top: 0, behavior: "smooth" }),
-    );
-    window.addEventListener("scroll", updateBackToTop, { passive: true });
-    updateBackToTop();
-  }
-
-  /* FAVICON ANIMATION */
-  const favicons = [
-    "https://res.cloudinary.com/dncyjrbtx/image/upload/v1750729623/search_sdyn1k.png",
-    "https://cdn-icons-png.flaticon.com/512/1055/1055687.png",
-    "https://cdn-icons-png.flaticon.com/512/2721/2721297.png",
-    "https://cdn-icons-png.flaticon.com/512/3275/3275464.png",
-  ];
-  let faviconIndex = 0;
-  setInterval(() => {
-    const favicon = document.getElementById("favicon");
-    if (favicon) {
-      faviconIndex = (faviconIndex + 1) % favicons.length;
-      favicon.href = favicons[faviconIndex];
-    }
-  }, 5000);
-
-  /* YEAR */
-  const yearEl = document.getElementById("year");
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-  /* COMBINED SCROLL */
-  let ticking = false;
-  function onScroll() {
-    if (!ticking) {
-      window.requestAnimationFrame(() => {
-        updateScrollProgress();
-        updateNav();
-        ticking = false;
-      });
-      ticking = true;
-    }
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  initReveal();
-
-  /* SMOOTH ANCHOR */
-  document.querySelectorAll('a[href^="#"]').forEach((link) => {
-    link.addEventListener("click", (e) => {
-      const href = link.getAttribute("href");
-      if (href === "#" || href.length < 2) return;
-      const target = document.querySelector(href);
-      if (target) {
-        e.preventDefault();
-        const top = target.getBoundingClientRect().top + window.scrollY - 80;
-        window.scrollTo({ top, behavior: "smooth" });
-      }
-    });
-  });
-});
+$('#year').textContent = String(new Date().getFullYear());
+initNavigation();
+initScroll();
+initTabs();
+initMarquee();
+initMotion();
+initContact();

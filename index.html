@@ -1,664 +1,175 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sathish — Software Developer</title>
-  <meta name="description" content="Sathish — Software Developer building fast, responsive, user-centric web experiences with React, Next.js & WordPress." />
-  <meta name="theme-color" content="#0a0a0f" />
-
-  <link id="favicon" rel="icon" type="image/png"
-    href="https://res.cloudinary.com/dncyjrbtx/image/upload/v1750729623/search_sdyn1k.png" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
-
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sathish | Software Developer & Frontend Developer in Chennai</title>
+  <meta name="description" content="Sathish, a software developer in Chennai specializing in responsive web development with React, Next.js, JavaScript and WordPress. Explore projects, skills and experience.">
+  <meta name="theme-color" content="#08080c">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://sathish292002.github.io/Portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sathish | Software Developer Portfolio">
+  <meta property="og:description" content="Explore my web development projects, technical skills and professional experience.">
+  <meta property="og:url" content="https://sathish292002.github.io/Portfolio/">
+  <meta property="og:image" content="https://res.cloudinary.com/dncyjrbtx/image/upload/v1749317762/app/ca6yag7tphn531iipoz4.png">
+  <meta property="og:image:alt" content="Sathish, software developer">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Sathish | Software Developer Portfolio">
+  <meta name="twitter:description" content="Explore my web development projects and skills.">
+  <meta name="twitter:image" content="https://res.cloudinary.com/dncyjrbtx/image/upload/v1749317762/app/ca6yag7tphn531iipoz4.png">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Sathish", "url": "https://sathish292002.github.io/Portfolio/", "jobTitle": "Software Developer", "image": "https://res.cloudinary.com/dncyjrbtx/image/upload/v1749317762/app/ca6yag7tphn531iipoz4.png", "sameAs": ["https://www.linkedin.com/in/sathish292002/", "https://github.com/sathish292002"], "address": {"@type": "PostalAddress", "addressLocality": "Chennai", "addressRegion": "Tamil Nadu", "addressCountry": "IN"}}</script>
+  <script src="script.js" defer></script>
 </head>
 <body>
-
-  <!-- CUSTOM CURSOR -->
-  <div class="cursor-dot" aria-hidden="true"></div>
-  <div class="cursor-ring" aria-hidden="true"></div>
-  <div class="cursor-trail" aria-hidden="true"></div>
-  <div class="cursor-trail" aria-hidden="true"></div>
-  <div class="cursor-trail" aria-hidden="true"></div>
-
-  <!-- SCROLL PROGRESS -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="cursor-dot" aria-hidden="true"></div><div class="cursor-ring" aria-hidden="true"></div>
   <div class="scroll-progress" aria-hidden="true"></div>
-
-  <!-- PRELOADER -->
-  <div class="preloader" id="preloader">
-    <div class="preloader-inner">
-      <div class="preloader-logo"><span>S</span></div>
-      <div class="preloader-bar"><div class="preloader-fill"></div></div>
-      <p class="preloader-text">Loading experience...</p>
-    </div>
-  </div>
-
-  <!-- BACKGROUND ORBS + AURORA -->
-  <div class="bg-orbs" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-    <div class="aurora"></div>
-    <div class="grid-lines"></div>
-  </div>
-
-  <div class="noise-overlay" aria-hidden="true"></div>
-
-  <!-- NAVIGATION -->
-  <nav class="nav" id="nav">
-    <div class="nav-inner">
-      <a href="#home" class="nav-logo">
-        <span class="logo-mark">S</span>
-        <span class="logo-text">Sathish<span class="dot">.</span></span>
-      </a>
-
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home" class="nav-link active">Home</a></li>
+  <div class="bg-orbs" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div><div class="aurora"></div><div class="grid-lines"></div></div>
+  <header>
+    <nav class="nav" id="nav" aria-label="Main navigation"><div class="nav-inner">
+      <a href="#home" class="nav-logo" aria-label="Sathish home"><span class="logo-mark" aria-hidden="true">S</span><span class="logo-text">Sathish<span class="dot">.</span></span></a>
+      <ul class="nav-links" id="navLinks">        <li><a href="#home" class="nav-link active" aria-current="location">Home</a></li>
         <li><a href="#about" class="nav-link">About</a></li>
         <li><a href="#skills" class="nav-link">Skills</a></li>
         <li><a href="#experience" class="nav-link">Experience</a></li>
         <li><a href="#projects" class="nav-link">Projects</a></li>
-        <li><a href="#contact" class="nav-link">Contact</a></li>
-      </ul>
-
+        <li><a href="#contact" class="nav-link">Contact</a></li></ul>
       <div class="nav-actions">
-        <a href="./assets/Sathish_Software_Developer_Resume.pdf" download class="btn btn-sm btn-primary">
-          <i class="fa-solid fa-download"></i> Resume
-        </a>
-        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
+        <a href="./assets/Sathish_Software_Developer_Resume.pdf" download class="btn btn-sm btn-primary"><i class="fa-solid fa-download" aria-hidden="true"></i> Resume</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
-    </div>
-  </nav>
-
-  <!-- MOBILE MENU -->
-  <div class="mobile-menu" id="mobileMenu">
-    <ul class="mobile-links">
-      <li><a href="#home" class="mobile-link">Home</a></li>
-      <li><a href="#about" class="mobile-link">About</a></li>
-      <li><a href="#skills" class="mobile-link">Skills</a></li>
-      <li><a href="#experience" class="mobile-link">Experience</a></li>
-      <li><a href="#projects" class="mobile-link">Projects</a></li>
-      <li><a href="#contact" class="mobile-link">Contact</a></li>
-    </ul>
-    <a href="./assets/Sathish_Software_Developer_Resume.pdf" download class="btn btn-primary btn-block mt-3">
-      <i class="fa-solid fa-download"></i> Download Resume
-    </a>
-  </div>
-
-  <!-- ============ HERO ============ -->
-  <section class="hero" id="home">
-    <div class="hero-bg" aria-hidden="true">
-      <div class="hero-orb-1"></div>
-      <div class="hero-orb-2"></div>
-      <div class="hero-spotlight"></div>
-    </div>
-
-    <div class="container hero-grid">
-      <div class="hero-content">
-        <div class="hero-badge reveal">
-          <span class="pulse-dot"></span>
-          <span class="badge-text">Available for freelance &amp; full-time</span>
+    </div></nav>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" inert>
+      <ul class="mobile-links">        <li><a href="#home" class="mobile-link active" aria-current="location">Home</a></li>
+        <li><a href="#about" class="mobile-link">About</a></li>
+        <li><a href="#skills" class="mobile-link">Skills</a></li>
+        <li><a href="#experience" class="mobile-link">Experience</a></li>
+        <li><a href="#projects" class="mobile-link">Projects</a></li>
+        <li><a href="#contact" class="mobile-link">Contact</a></li></ul>
+      <a href="./assets/Sathish_Software_Developer_Resume.pdf" download class="btn btn-primary btn-block mt-3"><i class="fa-solid fa-download" aria-hidden="true"></i> Download Resume</a>
+    </nav>
+    <div class="menu-backdrop" id="menuBackdrop" hidden></div>
+  </header>
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true"><div class="hero-orb-1"></div><div class="hero-orb-2"></div><div class="hero-spotlight"></div></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge"><span class="pulse-dot" aria-hidden="true"></span> Available for freelance &amp; full-time</div>
+          <h1 class="hero-title" id="hero-title">Hi, I'm <span class="gradient-text">Sathish.</span><span class="hero-role">Software Developer</span></h1>
+          <p class="hero-type" aria-hidden="true">I build <span id="typewriter">modern web apps</span><span class="type-cursor"></span></p>
+          <p class="hero-desc">Software Developer with 1+ year of experience building responsive, performant websites and applications using <strong>React</strong>, <strong>Next.js</strong>, <strong>JavaScript</strong> and <strong>WordPress</strong>. Focused on clean code, smooth UX and real-world problem solving.</p>
+          <div class="hero-cta"><a href="#projects" class="btn btn-primary btn-lg btn-magnetic">View Projects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a href="#contact" class="btn btn-ghost btn-lg btn-magnetic"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Let's Talk</a></div>
+          <div class="hero-socials"><a href="https://www.linkedin.com/in/sathish292002/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a><a href="https://github.com/sathish292002" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a><a href="mailto:sathishs292002@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope" aria-hidden="true"></i></a></div>
+          <button type="button" class="motion-toggle" id="motionToggle" aria-pressed="false" hidden>Pause animations</button>
         </div>
-
-        <h1 class="hero-title">
-          <span class="line reveal-stagger" style="--d: 0ms">
-            <span class="word">Hi,</span> <span class="word">I'm</span>
-            <span class="word gradient-text shimmer">Sathish</span>
-          </span>
-          <span class="line line-2 reveal-stagger" style="--d: 150ms">
-            <span class="word">I</span> <span class="word">build</span>
-            <span class="type-wrap"><span id="typewriter"></span><span class="type-cursor"></span></span>
-          </span>
-        </h1>
-
-        <p class="hero-desc reveal">
-          Software Developer with 1+ year of experience crafting responsive, performant web apps
-          using <strong>React</strong>, <strong>Next.js</strong>, <strong>JavaScript</strong> and <strong>WordPress</strong>.
-          Focused on clean code, smooth UX, and real-world problem solving.
-        </p>
-
-        <div class="hero-cta reveal">
-          <a href="#projects" class="btn btn-primary btn-lg btn-magnetic">
-            View Projects <i class="fa-solid fa-arrow-right"></i>
-          </a>
-          <a href="#contact" class="btn btn-ghost btn-lg btn-magnetic">
-            <i class="fa-regular fa-paper-plane"></i> Let's Talk
-          </a>
-        </div>
-
-        <div class="hero-socials reveal">
-          <a href="https://www.linkedin.com/in/sathish292002/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="https://github.com/sathish292002" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-          <a href="mailto:sathishs292002@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
-        </div>
-      </div>
-
-      <div class="hero-visual reveal">
-        <div class="hero-card-3d" id="heroCard">
-          <div class="hero-glow"></div>
-          <div class="orbit-ring"></div>
-          <div class="code-window">
-            <div class="code-header">
-              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-              <span class="code-filename">developer.js</span>
-            </div>
+        <div class="hero-visual"><div class="hero-card-3d" id="heroCard">
+          <div class="hero-glow" aria-hidden="true"></div><div class="orbit-ring" aria-hidden="true"></div>
+          <div class="code-window"><div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-filename">developer.js</span></div>
             <pre class="code-body"><code><span class="c-key">const</span> <span class="c-var">developer</span> = {
   <span class="c-prop">name</span>: <span class="c-str">"Sathish"</span>,
   <span class="c-prop">role</span>: <span class="c-str">"Software Developer"</span>,
-  <span class="c-prop">stack</span>: [<span class="c-str">"React"</span>, <span class="c-str">"Next.js"</span>, <span class="c-str">"Node"</span>],
-  <span class="c-prop">passion</span>: <span class="c-str">"Clean Code ✨"</span>,
-  <span class="c-fn">available</span>: <span class="c-bool">true</span>
-};</code></pre>
-          </div>
-          <div class="floating-chip chip-1">⚛️ React</div>
-          <div class="floating-chip chip-2">▲ Next.js</div>
-          <div class="floating-chip chip-3">🎨 Figma</div>
-        </div>
+  <span class="c-prop">stack</span>: [<span class="c-str">"React", "Next.js", "Node.js"</span>],
+  <span class="c-prop">passion</span>: <span class="c-str">"Clean Code"</span>,
+  <span class="c-prop">available</span>: <span class="c-bool">true</span>
+};</code></pre></div>
+          <div class="floating-chip chip-1" aria-hidden="true">⚛ React</div><div class="floating-chip chip-2" aria-hidden="true">▲ Next.js</div><div class="floating-chip chip-3" aria-hidden="true">✦ Figma</div>
+        </div></div>
       </div>
-    </div>
-
-    <a href="#about" class="scroll-indicator" aria-label="Scroll down">
-      <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
-      <span>Scroll</span>
-    </a>
-  </section>
-
-  <!-- MARQUEE -->
-  <div class="marquee-section" aria-hidden="true">
-    <div class="marquee">
-      <div class="marquee-track" id="marqueeTrack"></div>
-    </div>
-  </div>
-
-  <!-- ABOUT -->
-  <section class="section about" id="about">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="section-tag">01 — About</span>
-        <h2 class="section-title">A developer who <span class="gradient-text">cares</span> about the details</h2>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-visual reveal">
-          <div class="about-img-wrap">
-            <div class="about-img-glow"></div>
-            <div class="about-card">
-              <div class="about-avatar">
-                <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1749317762/app/ca6yag7tphn531iipoz4.png" alt="Sathish" />
-              </div>
-              <div class="about-badge">
-                <i class="fa-solid fa-code"></i>
-                <div>
-                  <strong>1+ Years</strong>
-                  <small>Hands-on Experience</small>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="about-content reveal">
-          <p class="about-lead">
-            I'm <span class="accent">Sathish</span>, a passionate <strong>Software Developer</strong>,
-            <strong>Full-Stack Developer</strong>, and <strong>Front-End Specialist</strong> based in Chennai.
-          </p>
-          <p class="about-text">
-            I love turning complex problems into elegant, responsive interfaces. From building
-            scalable React components to crafting custom WordPress themes, I focus on delivering
-            clean, maintainable code with real user value.
-          </p>
-
-          <div class="about-highlights">
-            <div class="highlight-item">
-              <i class="fa-solid fa-bolt"></i>
-              <div><strong>Fast Learner</strong><p>Quickly adapts to new stacks and tools</p></div>
-            </div>
-            <div class="highlight-item">
-              <i class="fa-solid fa-palette"></i>
-              <div><strong>Design-Minded</strong><p>Balances aesthetics with performance</p></div>
-            </div>
-            <div class="highlight-item">
-              <i class="fa-solid fa-shield-halved"></i>
-              <div><strong>Test-Driven</strong><p>Ensures quality via thorough testing</p></div>
-            </div>
-            <div class="highlight-item">
-              <i class="fa-solid fa-people-group"></i>
-              <div><strong>Team Player</strong><p>Thrives in collaborative environments</p></div>
-            </div>
-          </div>
-
-          <div class="about-cta">
-            <a href="./assets/Sathish_Software_Developer_Resume.pdf" download class="btn btn-primary">
-              <i class="fa-solid fa-download"></i> Download CV
-            </a>
-            <a href="https://www.linkedin.com/in/sathish292002/" target="_blank" rel="noopener" class="btn btn-ghost">
-              <i class="fa-brands fa-linkedin"></i> LinkedIn
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section class="section skills" id="skills">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="section-tag">02 — Skills</span>
-        <h2 class="section-title">My <span class="gradient-text">tech stack</span></h2>
-      </div>
-
-      <div class="skills-tabs reveal">
-        <button class="tab-btn active" data-tab="frontend">Frontend</button>
-        <button class="tab-btn" data-tab="backend">Backend</button>
-        <button class="tab-btn" data-tab="database">Databases</button>
-        <button class="tab-btn" data-tab="tools">Tools</button>
-        <button class="tab-btn" data-tab="design">Design</button>
-      </div>
-
-      <div class="skills-panels reveal">
-        <div class="tab-panel active" data-panel="frontend">
-          <div class="skill-grid">
-            <div class="skill-card"><i class="fa-brands fa-html5" style="color:#e34c26"></i><h4>HTML5</h4></div>
-            <div class="skill-card"><i class="fa-brands fa-css3-alt" style="color:#2965f1"></i><h4>CSS3</h4></div>
-            <div class="skill-card"><i class="fa-brands fa-js" style="color:#f7df1e"></i><h4>JavaScript</h4></div>
-            <div class="skill-card"><i class="fa-brands fa-react" style="color:#61dafb"></i><h4>React</h4></div>
-            <div class="skill-card"><i class="fa-brands fa-bootstrap" style="color:#7952b3"></i><h4>Bootstrap</h4></div>
-            <div class="skill-card"><i class="fa-brands fa-wordpress" style="color:#21759b"></i><h4>WordPress</h4></div>
-            <div class="skill-card"><span class="skill-emoji">▲</span><h4>Next.js</h4></div>
-            <div class="skill-card"><span class="skill-emoji">📘</span><h4>TypeScript</h4></div>
-          </div>
-        </div>
-
-        <div class="tab-panel" data-panel="backend">
-          <div class="skill-grid">
-            <div class="skill-card"><i class="fa-brands fa-node-js" style="color:#68a063"></i><h4>Node.js</h4></div>
-            <div class="skill-card"><i class="fa-brands fa-python" style="color:#3776ab"></i><h4>Python</h4></div>
-            <div class="skill-card"><i class="fa-brands fa-java" style="color:#f89820"></i><h4>Java</h4></div>
-            <div class="skill-card"><i class="fa-brands fa-php" style="color:#777bb4"></i><h4>PHP</h4></div>
-            <div class="skill-card"><i class="fa-solid fa-code" style="color:#a8b9cc"></i><h4>C / C++</h4></div>
-          </div>
-        </div>
-
-        <div class="tab-panel" data-panel="database">
-          <div class="skill-grid">
-            <div class="skill-card"><i class="fa-solid fa-database" style="color:#00758f"></i><h4>MySQL</h4></div>
-            <div class="skill-card"><i class="fa-solid fa-database" style="color:#336791"></i><h4>PostgreSQL</h4></div>
-          </div>
-        </div>
-
-        <div class="tab-panel" data-panel="tools">
-          <div class="skill-grid">
-            <div class="skill-card"><i class="fa-brands fa-git-alt" style="color:#f1502f"></i><h4>Git</h4></div>
-            <div class="skill-card"><i class="fa-brands fa-github"></i><h4>GitHub</h4></div>
-            <div class="skill-card"><i class="fa-brands fa-figma" style="color:#f24e1e"></i><h4>Figma</h4></div>
-            <div class="skill-card"><i class="fa-solid fa-paper-plane" style="color:#ff6c37"></i><h4>Postman</h4></div>
-            <div class="skill-card"><i class="fa-brands fa-docker" style="color:#2496ed"></i><h4>Docker</h4></div>
-          </div>
-        </div>
-
-        <div class="tab-panel" data-panel="design">
-          <div class="skill-grid">
-            <div class="skill-card"><i class="fa-brands fa-figma" style="color:#f24e1e"></i><h4>Figma</h4></div>
-            <div class="skill-card"><i class="fa-solid fa-pen-nib" style="color:#00c4cc"></i><h4>Canva</h4></div>
-            <div class="skill-card"><i class="fa-solid fa-paintbrush" style="color:#5c5543"></i><h4>GIMP</h4></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE / EDUCATION -->
-  <section class="section experience" id="experience">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="section-tag">03 — Journey</span>
-        <h2 class="section-title">Experience &amp; <span class="gradient-text">Education</span></h2>
-      </div>
-
-      <div class="timeline">
-
-        <!-- Accenture — Current -->
-        <div class="timeline-item reveal">
-          <div class="timeline-icon"><i class="fa-solid fa-hospital"></i></div>
-          <div class="timeline-content">
-            <div class="timeline-header">
-              <span class="timeline-date current">Apr 2026 – Present</span>
-              <span class="timeline-badge">Current</span>
-            </div>
-            <h3>Healthcare Operations New Associate</h3>
-            <h4>Accenture in India</h4>
-            <ul>
-              <li>Manage healthcare operations, administrative workflows, and healthcare data processing.</li>
-              <li>Process healthcare benefits, verify medical records, and maintain accurate insurance information.</li>
-              <li>Handle claims-related documentation while adhering to established quality standards.</li>
-              <li>Collaborate with cross-functional teams to support efficient operational workflows.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Sage GFX -->
-        <div class="timeline-item reveal">
-          <div class="timeline-icon"><i class="fa-solid fa-code"></i></div>
-          <div class="timeline-content">
-            <span class="timeline-date">Dec 2025 – Mar 2026</span>
-            <h3>Software Developer</h3>
-            <h4>Sage GFX Digital Solutions, Chennai</h4>
-            <ul>
-              <li>Developed responsive and dynamic web applications using React.js, Next.js, JavaScript, HTML5, and CSS3.</li>
-              <li>Engineered reusable UI components to improve code maintainability and development efficiency.</li>
-              <li>Developed and integrated RESTful APIs using Node.js, Express.js, and Django to support frontend-backend communication.</li>
-              <li>Worked with MySQL and PostgreSQL databases to manage application data.</li>
-              <li>Implemented responsive layouts and interactive interfaces across desktop, tablet, and mobile devices.</li>
-              <li>Optimized application functionality through debugging, functional testing, and performance improvements.</li>
-              <li>Collaborated with development teams to implement project requirements and deliver user-friendly software solutions.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Webdads2u -->
-        <div class="timeline-item reveal">
-          <div class="timeline-icon"><i class="fa-brands fa-wordpress"></i></div>
-          <div class="timeline-content">
-            <span class="timeline-date">May 2024 – Apr 2025</span>
-            <h3>WordPress Developer</h3>
-            <h4>Webdads2u, Chennai</h4>
-            <ul>
-              <li>Developed and maintained responsive, SEO-friendly websites using WordPress, HTML5, CSS3, and JavaScript.</li>
-              <li>Customized WordPress themes and plugins to meet business and project requirements.</li>
-              <li>Built interactive frontend interfaces using React.js and Next.js.</li>
-              <li>Enhanced website navigation, functionality, responsiveness, and overall user experience.</li>
-              <li>Ensured cross-browser compatibility and mobile-friendly website layouts.</li>
-              <li>Diagnosed and resolved website issues through functional testing, debugging, and maintenance.</li>
-              <li>Collaborated with development teams to deliver reliable website solutions.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- BCA -->
-        <div class="timeline-item reveal">
-          <div class="timeline-icon"><i class="fa-solid fa-graduation-cap"></i></div>
-          <div class="timeline-content">
-            <span class="timeline-date">2019 – 2024</span>
-            <h3>Bachelor of Computer Applications (BCA)</h3>
-            <h4>Dr. M.G.R. Educational and Research Institute, Chennai</h4>
-            <p>Focused on web development, databases, and software engineering fundamentals.</p>
-          </div>
-        </div>
-
-        <!-- HSC -->
-        <div class="timeline-item reveal">
-          <div class="timeline-icon"><i class="fa-solid fa-school"></i></div>
-          <div class="timeline-content">
-            <span class="timeline-date">2020 – 2021</span>
-            <h3>Higher Secondary Certificate (HSC)</h3>
-            <h4>Christ Matriculation &amp; Higher Secondary School, Chennai</h4>
-          </div>
-        </div>
-
-        <!-- SSLC -->
-        <div class="timeline-item reveal">
-          <div class="timeline-icon"><i class="fa-solid fa-book"></i></div>
-          <div class="timeline-content">
-            <span class="timeline-date">2018 – 2019</span>
-            <h3>Secondary School Leaving Certificate (SSLC)</h3>
-            <h4>Christ Matriculation &amp; Higher Secondary School, Chennai</h4>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PROJECTS ============ -->
-  <section class="section projects" id="projects">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="section-tag">04 — Projects</span>
-        <h2 class="section-title">Selected <span class="gradient-text">work</span></h2>
-      </div>
-
-      <!-- Featured: Jasmine's Beauty Lounge -->
-      <a href="https://jasminesbeautylounge.com/" target="_blank" rel="noopener" class="project-featured reveal">
-        <div class="project-featured-img">
-          <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1750357875/cd_lpx73t.jpg"
-               alt="Jasmine's Beauty Lounge website" loading="lazy" />
-          <div class="project-featured-overlay">
-            <span class="project-tag featured">⭐ Featured</span>
-            <span class="project-tag">Live Site</span>
-          </div>
-        </div>
-        <div class="project-featured-body">
-          <div class="project-featured-meta">
-            <span class="timeline-date current">Oct 2026 – Present</span>
-          </div>
-          <h3>Jasmine's Beauty Lounge <i class="fa-solid fa-arrow-up-right-from-square project-ext-icon"></i></h3>
-          <p class="project-featured-desc">
-            A modern, responsive business website for a premium beauty salon. Built with
-            React.js using a component-based architecture, dedicated service pages, and
-            SEO-friendly content structure — fully optimized across desktop, tablet, and
-            mobile devices.
-          </p>
-          <ul class="project-featured-points">
-            <li>Developed a responsive business website using React.js and component-based architecture.</li>
-            <li>Designed reusable UI components and dedicated service pages to showcase salon services and beauty treatments.</li>
-            <li>Implemented responsive navigation and SEO-friendly content structures.</li>
-            <li>Optimized website layouts for desktop, tablet, and mobile devices.</li>
-          </ul>
-          <div class="project-tech">
-            <span>React.js</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span>
-          </div>
-          <span class="project-link">
-            View Live Site <i class="fa-solid fa-arrow-right"></i>
-          </span>
-        </div>
-      </a>
-
-      <!-- Other Projects -->
+      <a href="#about" class="scroll-indicator" aria-label="Scroll to about"><span class="scroll-mouse"><span class="scroll-wheel"></span></span><span>Scroll</span></a>
+    </section>
+    <div class="marquee-section" aria-hidden="true"><div class="marquee"><div class="marquee-track" id="marqueeTrack"></div></div></div>
+    <section class="section about" id="about" aria-labelledby="about-title"><div class="container">
+      <div class="section-head reveal"><span class="section-tag">01 — About</span><h2 class="section-title" id="about-title">A developer who <span class="gradient-text">cares</span> about the details</h2></div>
+      <div class="about-grid"><div class="about-visual reveal"><div class="about-img-wrap"><div class="about-img-glow" aria-hidden="true"></div><div class="about-card"><div class="about-avatar"><img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1749317762/app/ca6yag7tphn531iipoz4.png" alt="Portrait of Sathish" width="180" height="180" loading="lazy" decoding="async"></div><div class="about-badge"><i class="fa-solid fa-code" aria-hidden="true"></i><div><strong>1+ Years</strong><small>Hands-on Experience</small></div></div></div></div></div>
+      <div class="about-content reveal"><p class="about-lead">I'm <span class="accent">Sathish</span>, a <strong>Software Developer</strong>, <strong>Full-Stack Developer</strong> and <strong>Front-End Specialist</strong> based in Chennai.</p><p class="about-text">I turn complex problems into elegant, responsive interfaces. From reusable React components to customized WordPress websites, I focus on maintainable code and real user value.</p>
+        <div class="about-highlights"><div class="highlight-item"><i class="fa-solid fa-bolt" aria-hidden="true"></i><div><strong>Fast Learner</strong><p>Quickly adapts to new stacks and tools</p></div></div>
+<div class="highlight-item"><i class="fa-solid fa-palette" aria-hidden="true"></i><div><strong>Design-Minded</strong><p>Balances aesthetics with performance</p></div></div>
+<div class="highlight-item"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><div><strong>Quality-Focused</strong><p>Values testing and reliable code</p></div></div>
+<div class="highlight-item"><i class="fa-solid fa-people-group" aria-hidden="true"></i><div><strong>Team Player</strong><p>Thrives in collaborative environments</p></div></div>
+</div><div class="about-cta"><a href="./assets/Sathish_Software_Developer_Resume.pdf" download class="btn btn-primary"><i class="fa-solid fa-download" aria-hidden="true"></i> Download CV</a><a href="https://www.linkedin.com/in/sathish292002/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a></div></div></div></div></section>
+    <section class="section skills" id="skills" aria-labelledby="skills-title"><div class="container"><div class="section-head reveal"><span class="section-tag">02 — Skills</span><h2 class="section-title" id="skills-title">My <span class="gradient-text">tech stack</span></h2></div>
+    <div class="skills-tabs" id="skillTabs" aria-label="Skill categories" hidden><button type="button" class="tab-btn" id="tab-frontend" data-tab="frontend">Frontend</button>
+<button type="button" class="tab-btn" id="tab-backend" data-tab="backend">Backend</button>
+<button type="button" class="tab-btn" id="tab-database" data-tab="database">Databases</button>
+<button type="button" class="tab-btn" id="tab-tools" data-tab="tools">Tools</button>
+<button type="button" class="tab-btn" id="tab-design" data-tab="design">Design</button>
+</div><div class="skills-panels">
+<section class="tab-panel" id="panel-frontend" data-panel="frontend"><h3 class="skill-heading">Frontend</h3><div class="skill-grid">
+<div class="skill-card"><i class="fa-brands fa-html5" style="color:#e34c26" aria-hidden="true"></i><h4>HTML5</h4></div>
+<div class="skill-card"><i class="fa-brands fa-css3-alt" style="color:#2965f1" aria-hidden="true"></i><h4>CSS3</h4></div>
+<div class="skill-card"><i class="fa-brands fa-js" style="color:#f7df1e" aria-hidden="true"></i><h4>JavaScript</h4></div>
+<div class="skill-card"><i class="fa-brands fa-react" style="color:#61dafb" aria-hidden="true"></i><h4>React</h4></div>
+<div class="skill-card"><i class="fa-brands fa-bootstrap" style="color:#a78bfa" aria-hidden="true"></i><h4>Bootstrap</h4></div>
+<div class="skill-card"><i class="fa-brands fa-wordpress" style="color:#58a8d0" aria-hidden="true"></i><h4>WordPress</h4></div>
+<div class="skill-card"><span class="skill-emoji" aria-hidden="true">▲</span><h4>Next.js</h4></div>
+<div class="skill-card"><span class="skill-emoji" aria-hidden="true">TS</span><h4>TypeScript</h4></div>
+</div></section>
+<section class="tab-panel" id="panel-backend" data-panel="backend"><h3 class="skill-heading">Backend</h3><div class="skill-grid">
+<div class="skill-card"><i class="fa-brands fa-node-js" style="color:#68a063" aria-hidden="true"></i><h4>Node.js</h4></div>
+<div class="skill-card"><span class="skill-emoji" aria-hidden="true">EX</span><h4>Express.js</h4></div>
+<div class="skill-card"><span class="skill-emoji" aria-hidden="true">DJ</span><h4>Django</h4></div>
+<div class="skill-card"><i class="fa-brands fa-python" style="color:#77a8db" aria-hidden="true"></i><h4>Python</h4></div>
+<div class="skill-card"><i class="fa-brands fa-java" style="color:#f89820" aria-hidden="true"></i><h4>Java</h4></div>
+<div class="skill-card"><i class="fa-brands fa-php" style="color:#a5a9e0" aria-hidden="true"></i><h4>PHP</h4></div>
+<div class="skill-card"><i class="fa-solid fa-code" style="color:#a8b9cc" aria-hidden="true"></i><h4>C / C++</h4></div>
+<div class="skill-card"><span class="skill-emoji" aria-hidden="true">API</span><h4>REST APIs</h4></div>
+</div></section>
+<section class="tab-panel" id="panel-database" data-panel="database"><h3 class="skill-heading">Databases</h3><div class="skill-grid">
+<div class="skill-card"><i class="fa-solid fa-database" style="color:#54a6bd" aria-hidden="true"></i><h4>MySQL</h4></div>
+<div class="skill-card"><i class="fa-solid fa-database" style="color:#719ad0" aria-hidden="true"></i><h4>PostgreSQL</h4></div>
+</div></section>
+<section class="tab-panel" id="panel-tools" data-panel="tools"><h3 class="skill-heading">Tools</h3><div class="skill-grid">
+<div class="skill-card"><i class="fa-brands fa-git-alt" style="color:#f1502f" aria-hidden="true"></i><h4>Git</h4></div>
+<div class="skill-card"><i class="fa-brands fa-github" style="color:#f4f4f8" aria-hidden="true"></i><h4>GitHub</h4></div>
+<div class="skill-card"><i class="fa-solid fa-code" style="color:#22d3ee" aria-hidden="true"></i><h4>VS Code</h4></div>
+<div class="skill-card"><i class="fa-solid fa-paper-plane" style="color:#ff6c37" aria-hidden="true"></i><h4>Postman</h4></div>
+<div class="skill-card"><i class="fa-brands fa-docker" style="color:#2496ed" aria-hidden="true"></i><h4>Docker</h4></div>
+</div></section>
+<section class="tab-panel" id="panel-design" data-panel="design"><h3 class="skill-heading">Design</h3><div class="skill-grid">
+<div class="skill-card"><i class="fa-brands fa-figma" style="color:#f24e1e" aria-hidden="true"></i><h4>Figma</h4></div>
+<div class="skill-card"><i class="fa-solid fa-pen-nib" style="color:#00c4cc" aria-hidden="true"></i><h4>Canva</h4></div>
+<div class="skill-card"><i class="fa-solid fa-paintbrush" style="color:#bdb2a4" aria-hidden="true"></i><h4>GIMP</h4></div>
+</div></section>
+</div></div></section>
+    <section class="section experience" id="experience" aria-labelledby="journey-title"><div class="container"><div class="section-head reveal"><span class="section-tag">03 — Journey</span><h2 class="section-title" id="journey-title">Experience &amp; <span class="gradient-text">Education</span></h2></div><div class="timeline"><article class="timeline-item reveal"><div class="timeline-icon"><i class="fa-solid fa-hospital" aria-hidden="true"></i></div><div class="timeline-content"><div class="timeline-header"><span class="timeline-date current">Apr 2026 – Present</span><span class="timeline-badge">Current</span></div><h3>Healthcare Operations New Associate</h3><h4>Accenture in India</h4><ul><li>Manage healthcare operations, administrative workflows and healthcare data processing.</li><li>Process healthcare benefits, verify medical records and maintain accurate insurance information.</li><li>Handle claims-related documentation while adhering to quality standards.</li><li>Collaborate with cross-functional teams to support efficient workflows.</li></ul></div></article>
+<article class="timeline-item reveal"><div class="timeline-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></div><div class="timeline-content"><div class="timeline-header"><span class="timeline-date">Dec 2025 – Mar 2026</span></div><h3>Software Developer</h3><h4>Sage GFX Digital Solutions, Chennai</h4><ul><li>Developed responsive web applications using React.js, Next.js, JavaScript, HTML5 and CSS3.</li><li>Built reusable UI components to improve maintainability.</li><li>Developed and integrated REST APIs using Node.js, Express.js and Django.</li><li>Worked with MySQL and PostgreSQL databases.</li><li>Implemented responsive interfaces, debugging, functional testing and performance improvements.</li><li>Collaborated with development teams to deliver software solutions.</li></ul></div></article>
+<article class="timeline-item reveal"><div class="timeline-icon"><i class="fa-brands fa-wordpress" aria-hidden="true"></i></div><div class="timeline-content"><div class="timeline-header"><span class="timeline-date">May 2024 – Apr 2025</span></div><h3>WordPress Developer</h3><h4>Webdads2u, Chennai</h4><ul><li>Developed responsive, SEO-friendly websites with WordPress, HTML5, CSS3 and JavaScript.</li><li>Customized WordPress themes and plugins to meet business requirements.</li><li>Built interactive frontend interfaces using React.js and Next.js.</li><li>Improved navigation, responsiveness and user experience.</li><li>Ensured cross-browser compatibility and resolved website issues through testing and maintenance.</li><li>Collaborated with development teams to deliver reliable solutions.</li></ul></div></article>
+<article class="timeline-item reveal"><div class="timeline-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div><div class="timeline-content"><div class="timeline-header"><span class="timeline-date">2019 – 2024</span></div><h3>Bachelor of Computer Applications (BCA)</h3><h4>Dr. M.G.R. Educational and Research Institute, Chennai</h4><p>Focused on web development, databases and software engineering fundamentals.</p></div></article>
+<article class="timeline-item reveal"><div class="timeline-icon"><i class="fa-solid fa-school" aria-hidden="true"></i></div><div class="timeline-content"><div class="timeline-header"><span class="timeline-date">2020 – 2021</span></div><h3>Higher Secondary Certificate (HSC)</h3><h4>Christ Matriculation &amp; Higher Secondary School, Chennai</h4></div></article>
+<article class="timeline-item reveal"><div class="timeline-icon"><i class="fa-solid fa-book" aria-hidden="true"></i></div><div class="timeline-content"><div class="timeline-header"><span class="timeline-date">2018 – 2019</span></div><h3>Secondary School Leaving Certificate (SSLC)</h3><h4>Christ Matriculation &amp; Higher Secondary School, Chennai</h4></div></article>
+</div></div></section>
+    <section class="section projects" id="projects" aria-labelledby="projects-title"><div class="container"><div class="section-head reveal"><span class="section-tag">04 — Projects</span><h2 class="section-title" id="projects-title">Selected <span class="gradient-text">work</span></h2></div>
+      <a href="https://jasminesbeautylounge.com/" target="_blank" rel="noopener noreferrer" class="project-featured reveal"><div class="project-featured-img"><img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1750357875/cd_lpx73t.jpg" alt="Jasmine's Beauty Lounge website" width="900" height="600" loading="lazy" decoding="async"><div class="project-featured-overlay"><span class="project-tag featured">Featured</span><span class="project-tag">Live Site</span></div></div><div class="project-featured-body"><div class="project-featured-meta"><span class="timeline-date current">Oct 2026 – Present</span></div><h3>Jasmine's Beauty Lounge <i class="fa-solid fa-arrow-up-right-from-square project-ext-icon" aria-hidden="true"></i></h3><p class="project-featured-desc">A responsive business website for a beauty salon, built with React.js, reusable components, dedicated service pages and SEO-friendly content.</p><ul class="project-featured-points"><li>Component-based architecture and responsive navigation.</li><li>Dedicated service pages and reusable UI components.</li><li>Layouts optimized for desktop, tablet and mobile.</li></ul><div class="project-tech"><span>React.js</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span></div><span class="project-link">View Live Site <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div></a>
       <div class="project-grid">
-
-        <!-- Hand Gesture Virtual Mouse -->
-        <article class="project-card reveal">
-          <div class="project-img">
-            <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1749576301/app/virtual-mouse.png"
-                 alt="Hand Gesture Virtual Mouse" loading="lazy" />
-            <div class="project-overlay">
-              <span class="project-tag">Python</span>
-              <span class="project-tag">AI</span>
-            </div>
-          </div>
-          <div class="project-body">
-            <h3>Hand Gesture Virtual Mouse</h3>
-            <p>A webcam-based virtual mouse using hand gesture recognition for click, drag, and scroll — with an intuitive Tkinter GUI.</p>
-            <div class="project-tech">
-              <span>Python</span><span>Tkinter</span><span>OpenCV</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Personal Portfolio -->
-        <a href="https://sathish292002.github.io/Portfolio/" target="_blank" rel="noopener" class="project-card reveal">
-          <div class="project-img">
-            <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1750357875/cd_lpx73t.jpg"
-                 alt="Personal Portfolio Website" loading="lazy" />
-            <div class="project-overlay">
-              <span class="project-tag">Web</span>
-              <span class="project-tag">Live Site</span>
-            </div>
-          </div>
-          <div class="project-body">
-            <h3>Personal Portfolio <i class="fa-solid fa-arrow-up-right-from-square project-ext-icon"></i></h3>
-            <p>Responsive portfolio with smooth animations, clean UI, and modular CSS — optimized for desktop and mobile.</p>
-            <div class="project-tech">
-              <span>HTML</span><span>CSS</span><span>JavaScript</span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Coming Soon -->
-        <article class="project-card reveal">
-          <div class="project-img">
-            <img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1750730392/Untitled_design_fwn39f.png"
-                 alt="Coming Soon" loading="lazy" />
-            <div class="project-overlay">
-              <span class="project-tag">Soon</span>
-            </div>
-          </div>
-          <div class="project-body">
-            <h3>More Coming Soon</h3>
-            <p>Currently building full-stack applications with React, Node.js, and PostgreSQL. Stay tuned.</p>
-            <div class="project-tech"><span>React</span><span>Node</span><span>PostgreSQL</span></div>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="section contact" id="contact">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="section-tag">05 — Contact</span>
-        <h2 class="section-title">Let's build something <span class="gradient-text">amazing</span></h2>
-      </div>
-
-      <div class="contact-grid">
-        <div class="contact-info reveal">
-          <p class="contact-lead">Have a project in mind? Want to collaborate? Just want to say hi? My inbox is open.</p>
-
-          <div class="contact-item">
-            <div class="contact-icon"><i class="fa-regular fa-envelope"></i></div>
-            <div>
-              <span>Email</span>
-              <a href="mailto:sathishs292002@gmail.com">sathishs292002@gmail.com</a>
-            </div>
-          </div>
-
-          <div class="contact-item">
-            <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
-            <div>
-              <span>Phone</span>
-              <a href="tel:+918807873727">+91 88078 73727</a>
-            </div>
-          </div>
-
-          <div class="contact-item">
-            <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
-            <div>
-              <span>Location</span>
-              <p>Chennai, Tamil Nadu, India</p>
-            </div>
-          </div>
-
-          <div class="contact-socials">
-            <a href="https://www.linkedin.com/in/sathish292002/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="https://github.com/sathish292002" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-            <a href="mailto:sathishs292002@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
-          </div>
-        </div>
-
-        <form class="contact-form reveal" id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
-          <input type="hidden" name="access_key" value="921421f6-cd6f-4a66-a1a1-f638ed6d82ab" />
-          <input type="checkbox" name="botcheck" class="hidden-bot" style="display:none" />
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="firstName">First Name <span>*</span></label>
-              <input type="text" id="firstName" name="first_name" placeholder="John" required />
-            </div>
-            <div class="form-group">
-              <label for="lastName">Last Name <span>*</span></label>
-              <input type="text" id="lastName" name="last_name" placeholder="Doe" required />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="email">Email <span>*</span></label>
-            <input type="email" id="email" name="email" placeholder="you@example.com" required />
-          </div>
-
-          <div class="form-group">
-            <label for="message">Message <span>*</span></label>
-            <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required maxlength="1000"></textarea>
-            <small class="char-count"><span id="charCount">0</span> / 1000</small>
-          </div>
-
-          <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
-            <span class="btn-text">Send Message</span>
-            <i class="fa-solid fa-paper-plane"></i>
-          </button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <a href="#home" class="nav-logo">
-            <span class="logo-mark">S</span>
-            <span class="logo-text">Sathish<span class="dot">.</span></span>
-          </a>
-          <p>Building fast, responsive, user-centric web experiences — one line of code at a time.</p>
-        </div>
-
-        <div class="footer-col">
-          <h5>Explore</h5>
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#skills">Skills</a>
-          <a href="#projects">Projects</a>
-        </div>
-
-        <div class="footer-col">
-          <h5>Connect</h5>
-          <a href="https://www.linkedin.com/in/sathish292002/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/sathish292002" target="_blank" rel="noopener">GitHub</a>
-          <a href="mailto:sathishs292002@gmail.com">Email</a>
-        </div>
-
-        <div class="footer-col">
-          <h5>Location</h5>
-          <p>Chennai, Tamil Nadu, India</p>
-          <p class="muted">Available for remote &amp; onsite</p>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p>© <span id="year"></span> <strong>Sathish</strong>. All rights reserved.</p>
-        <p class="built-with">Built with ❤️ &amp; clean code</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- BACK TO TOP -->
-  <button class="back-to-top" id="backToTop" aria-label="Back to top">
-    <svg class="progress-ring" width="56" height="56">
-      <circle class="progress-ring-circle" stroke="#7c3aed" stroke-width="3" fill="transparent" r="25" cx="28" cy="28" />
-    </svg>
-    <i class="fa-solid fa-arrow-up"></i>
-  </button>
-
-  <!-- TOAST -->
-  <div class="toast" id="toast">
-    <div class="toast-icon"></div>
-    <div class="toast-content">
-      <strong class="toast-title"></strong>
-      <p class="toast-message"></p>
-    </div>
-  </div>
-
-  <script src="script.js"></script>
+      <article class="project-card reveal"><div class="project-img"><img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1749576301/app/virtual-mouse.png" alt="Hand Gesture Virtual Mouse interface" width="640" height="400" loading="lazy" decoding="async"><div class="project-overlay"><span class="project-tag">Python</span><span class="project-tag">AI</span></div></div><div class="project-body"><h3>Hand Gesture Virtual Mouse</h3><p>Webcam-based virtual mouse using hand gesture recognition for clicking, dragging and scrolling, with a Tkinter GUI.</p><div class="project-tech"><span>Python</span><span>Tkinter</span><span>OpenCV</span></div></div></article>
+      <a href="https://sathish292002.github.io/Portfolio/" target="_blank" rel="noopener noreferrer" class="project-card reveal"><div class="project-img portfolio-preview" aria-hidden="true"><div class="preview-window"><span>● ● ●</span><strong>Sathish<span class="gradient-text">.</span></strong><small>Software Developer</small><span class="preview-lines"></span></div><div class="project-overlay"><span class="project-tag">Web</span><span class="project-tag">Live Site</span></div></div><div class="project-body"><h3>Personal Portfolio <i class="fa-solid fa-arrow-up-right-from-square project-ext-icon" aria-hidden="true"></i></h3><p>Responsive portfolio with smooth animations, clean UI and modular CSS for desktop and mobile.</p><div class="project-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div></a>
+      <article class="project-card reveal"><div class="project-img"><img src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1750730392/Untitled_design_fwn39f.png" alt="Upcoming projects" width="640" height="400" loading="lazy" decoding="async"><div class="project-overlay"><span class="project-tag">In Progress</span></div></div><div class="project-body"><h3>More Coming Soon</h3><p>Currently building full-stack applications with React, Node.js and PostgreSQL.</p><div class="project-tech"><span>React</span><span>Node.js</span><span>PostgreSQL</span></div></div></article>
+      </div></div></section>
+    <section class="section contact" id="contact" aria-labelledby="contact-title"><div class="container"><div class="section-head reveal"><span class="section-tag">05 — Contact</span><h2 class="section-title" id="contact-title">Let's build something <span class="gradient-text">amazing</span></h2></div>
+      <div class="contact-grid"><div class="contact-info reveal"><p class="contact-lead">Have a project in mind? Want to collaborate? My inbox is open.</p>
+      <div class="contact-item"><div class="contact-icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></div><div><span>Email</span><a href="mailto:sathishs292002@gmail.com">sathishs292002@gmail.com</a></div></div>
+      <div class="contact-item"><div class="contact-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></div><div><span>Phone</span><a href="tel:+918807873727">+91 88078 73727</a></div></div>
+      <div class="contact-item"><div class="contact-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></div><div><span>Location</span><p>Chennai, Tamil Nadu, India</p></div></div><div class="contact-socials"><a href="https://www.linkedin.com/in/sathish292002/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a><a href="https://github.com/sathish292002" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a><a href="mailto:sathishs292002@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope" aria-hidden="true"></i></a></div></div>
+      <form class="contact-form reveal" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="921421f6-cd6f-4a66-a1a1-f638ed6d82ab">
+        <input type="hidden" name="subject" value="New portfolio enquiry">
+        <div hidden><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
+        <div class="form-row"><div class="form-group"><label for="firstName">First Name <span>*</span></label><input type="text" id="firstName" name="first_name" placeholder="John" autocomplete="given-name" required maxlength="80"></div><div class="form-group"><label for="lastName">Last Name <span>*</span></label><input type="text" id="lastName" name="last_name" placeholder="Doe" autocomplete="family-name" required maxlength="80"></div></div>
+        <div class="form-group"><label for="email">Email <span>*</span></label><input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required maxlength="254"></div>
+        <div class="form-group"><label for="message">Message <span>*</span></label><textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required maxlength="1000" aria-describedby="message-limit"></textarea><small class="char-count" id="message-limit"><span id="charCount">0</span> / 1000</small></div>
+        <p class="form-privacy">Your message is submitted through Web3Forms so I can reply to your enquiry.</p>
+        <button type="submit" class="btn btn-primary btn-block" id="submitBtn"><span class="btn-text">Send Message</span><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button><p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form></div></div></section>
+  </main>
+  <footer class="footer"><div class="container"><div class="footer-top"><div class="footer-brand"><a href="#home" class="nav-logo" aria-label="Sathish home"><span class="logo-mark" aria-hidden="true">S</span><span class="logo-text">Sathish<span class="dot">.</span></span></a><p>Building fast, responsive, user-centric web experiences — one line of code at a time.</p></div><div class="footer-col"><h5>Explore</h5><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div><div class="footer-col"><h5>Connect</h5><a href="https://www.linkedin.com/in/sathish292002/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/sathish292002" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:sathishs292002@gmail.com">Email</a></div><div class="footer-col"><h5>Location</h5><p>Chennai, Tamil Nadu, India</p><p class="muted">Available for remote &amp; onsite</p></div></div><div class="footer-bottom"><p>© <span id="year">2026</span> <strong>Sathish</strong>. All rights reserved.</p><p class="built-with">Built with clean code.</p></div></div></footer>
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" hidden><svg class="progress-ring" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><circle class="progress-ring-circle" stroke="#a78bfa" stroke-width="3" fill="none" r="25" cx="28" cy="28"/></svg><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
 </body>
 </html>
