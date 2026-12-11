@@ -2498,3 +2498,48 @@ html, body { overflow-x: clip; }
   html:not(.js) .nav-toggle { display: none; }
   html:not(.js) .hero { padding-top: 40px; }
 }
+
+
+
+/* Cursor-following robot — standalone SVG, no external library */
+.robot-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1 / 1.04;
+  max-width: 540px;
+  margin-inline: auto;
+  perspective: 950px;
+  pointer-events: none;
+}
+.robot-halo {
+  position: absolute;
+  inset: 9%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #7550db38 0%, #22d3ee12 43%, transparent 71%);
+  filter: blur(12px);
+}
+.robot-orbit { position: absolute; border-radius: 50%; border: 1px solid #a78bfa36; }
+.robot-orbit-one { inset: 12% 5%; transform: rotate(-22deg) scaleY(.86); }
+.robot-orbit-two { inset: 6% 14%; border-style: dashed; transform: rotate(34deg); border-color: #67e8f933; }
+.robot-orbit-one::after { content: ""; position: absolute; top: 19%; right: 9%; width: 8px; height: 8px; border-radius: 50%; background: #67e8f9; box-shadow: 0 0 18px #22d3ee; }
+.robot-shadow { position: absolute; width: 44%; height: 8%; bottom: 13%; border-radius: 50%; background: #8b5cf64d; filter: blur(18px); }
+.robot-mover { width: 86%; position: relative; transform-style: preserve-3d; will-change: transform; }
+.robot-svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 16px 28px #0005); }
+.robot-float { animation: robotHover 4s ease-in-out infinite; }
+.robot-blink { transform-box: fill-box; transform-origin: center; animation: robotBlink 5.4s infinite; }
+@keyframes robotHover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes robotBlink { 0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); } 46%, 94% { transform: scaleY(.08); } }
+.robot-chip { position: absolute; display: flex; align-items: center; gap: 8px; padding: 9px 13px; border: 1px solid #a78bfa38; border-radius: 999px; background: #10101be8; color: #d7caff; font: 500 clamp(9px, 1.05vw, 11px)/1.2 var(--font-mono); letter-spacing: .06em; box-shadow: 0 8px 25px #0004; white-space: nowrap; }
+.robot-chip-left { left: 0; top: 24%; }
+.robot-chip-left > span { width: 7px; height: 7px; border-radius: 50%; background: #67e8f9; box-shadow: 0 0 10px #22d3ee; }
+.robot-chip-right { right: 0; bottom: 24%; color: #a5f3fc; }
+.robot-caption { position: absolute; bottom: 4%; font: 500 10px/1.4 var(--font-mono); letter-spacing: .19em; color: var(--text-muted); }
+.robot-caption span { color: var(--accent); }
+.hero-content .motion-toggle { margin: 0 0 14px; }
+@media (max-width: 600px) { .robot-stage { max-width: 370px; } .robot-chip { padding: 7px 9px; } }
+@media (hover: none), (pointer: coarse) { .robot-chip-left, .robot-caption { display: none; } }
+.motion-paused .robot-mover { transform: none !important; }
+@media (prefers-reduced-motion: reduce) { .robot-mover { transform: none !important; } .robot-float, .robot-blink { animation: none !important; } }

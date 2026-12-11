@@ -149,7 +149,7 @@ function initMotion() {
   const reveals = $$('.reveal');
   const hero = $('.hero');
   const spotlight = $('.hero-spotlight');
-  const card = $('#heroCard');
+  const card = $('#aboutCard');
   const dot = $('.cursor-dot');
   const ring = $('.cursor-ring');
   let timer, observer, userPaused = false, word = 0, char = words[0].length, deleting = true;
@@ -274,10 +274,91 @@ function initContact() {
   });
 }
 
+
+function initRobot() {
+  const stage = document.getElementById('robotStage');
+  const mover = document.getElementById('robotMover');
+  const head = document.getElementById('robotHead');
+  const eyes = document.getElementById('robotEyes');
+  if (!stage || !mover || !head || !eyes) return;
+
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  const current = { x: 0, y: 0 };
+  const target = { x: 0, y: 0 };
+  let frame = 0;
+  let visible = true;
+  let lastTime = 0;
+  const enabled = () => fine.matches && !reduced.matches &&
+    !root.classList.contains('motion-paused') && !document.hidden && visible;
+
+  function render() {
+    const { x, y } = current;
+    mover.style.transform = `translate3d(${x * 30}px, ${y * 25}px, 0) rotateY(${x * 17}deg) rotateX(${-y * 13}deg)`;
+    head.setAttribute('transform', `rotate(${x * 7} 210 225)`);
+    eyes.setAttribute('transform', `translate(${x * 13} ${y * 10})`);
+  }
+
+  function tick(time) {
+    frame = 0;
+    if (!enabled()) { reset(true); return; }
+    const elapsed = lastTime ? Math.min(time - lastTime, 50) : 16.7;
+    lastTime = time;
+    const ease = 1 - Math.exp(-elapsed / 105);
+    current.x += (target.x - current.x) * ease;
+    current.y += (target.y - current.y) * ease;
+    if (Math.abs(target.x - current.x) + Math.abs(target.y - current.y) < 0.002) {
+      current.x = target.x; current.y = target.y;
+      lastTime = 0;
+      render();
+      return;
+    }
+    render();
+    frame = requestAnimationFrame(tick);
+  }
+
+  function schedule() {
+    if (!frame && enabled()) { lastTime = 0; frame = requestAnimationFrame(tick); }
+  }
+
+  function reset(immediate = false) {
+    target.x = target.y = 0;
+    if (immediate || !enabled()) {
+      cancelAnimationFrame(frame); frame = 0; lastTime = 0;
+      current.x = current.y = 0;
+      render();
+    } else schedule();
+  }
+
+  window.addEventListener('pointermove', event => {
+    if (!enabled() || event.pointerType !== 'mouse') return;
+    const rect = stage.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    target.x = clamp((event.clientX - rect.left - rect.width / 2) / (rect.width / 2), -1, 1);
+    target.y = clamp((event.clientY - rect.top - rect.height / 2) / (rect.height / 2), -1, 1);
+    schedule();
+  }, { passive: true });
+
+  root.addEventListener('pointerleave', () => reset());
+  window.addEventListener('blur', () => reset(true));
+  window.addEventListener('resize', () => reset(true), { passive: true });
+  document.addEventListener('visibilitychange', () => reset(true));
+  reduced.addEventListener('change', () => reset(true));
+  fine.addEventListener('change', () => reset(true));
+  new MutationObserver(() => { if (!enabled()) reset(true); }).observe(root, { attributes: true, attributeFilter: ['class'] });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      visible = entries[0].isIntersecting;
+      if (!visible) reset(true);
+    }).observe(stage);
+  }
+  render();
+}
+
 $('#year').textContent = String(new Date().getFullYear());
 initNavigation();
 initScroll();
 initTabs();
 initMarquee();
 initMotion();
+initRobot();
 initContact();

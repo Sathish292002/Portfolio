@@ -188,6 +188,7 @@
                 Let's Talk</a
               >
             </div>
+            <button type="button" class="motion-toggle" id="motionToggle" aria-pressed="false" hidden>Pause animations</button>
             <div class="hero-socials">
               <a
                 href="https://www.linkedin.com/in/sathish292002/"
@@ -207,30 +208,69 @@
             </div>
           </div>
           <div class="hero-visual">
-            <div class="hero-card-3d" id="heroCard">
-              <div class="hero-glow" aria-hidden="true"></div>
-              <div class="orbit-ring" aria-hidden="true"></div>
-              <div class="code-window">
-                <div class="code-header">
-                  <span class="dot red"></span><span class="dot yellow"></span
-                  ><span class="dot green"></span
-                  ><span class="code-filename">developer.js</span>
+            <div class="robot-stage" id="robotStage" aria-hidden="true">
+              <div class="robot-halo"></div>
+              <div class="robot-orbit robot-orbit-one"></div>
+              <div class="robot-orbit robot-orbit-two"></div>
+              <div class="robot-shadow"></div>
+              <div class="robot-mover" id="robotMover">
+                <div class="robot-float">
+                  <svg class="robot-svg" viewBox="0 0 420 430" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="botShell" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+                        <stop stop-color="#ffffff"/><stop offset=".36" stop-color="#dce4fa"/><stop offset=".72" stop-color="#8995b9"/><stop offset="1" stop-color="#454e79"/>
+                      </linearGradient>
+                      <linearGradient id="botSide" x1="0" y1="0" x2="1" y2="1">
+                        <stop stop-color="#8794b9"/><stop offset=".5" stop-color="#313a5e"/><stop offset="1" stop-color="#15192f"/>
+                      </linearGradient>
+                      <linearGradient id="botGlass" x1="0" y1="0" x2=".8" y2="1">
+                        <stop stop-color="#303b5b"/><stop offset=".38" stop-color="#10172c"/><stop offset="1" stop-color="#060915"/>
+                      </linearGradient>
+                      <linearGradient id="botAccent" x1="0" y1="0" x2="1" y2="1">
+                        <stop stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/>
+                      </linearGradient>
+                      <radialGradient id="botEye"><stop stop-color="#f1ffff"/><stop offset=".65" stop-color="#a5f3fc"/><stop offset="1" stop-color="#22d3ee"/></radialGradient>
+                      <filter id="botGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                      <filter id="botSoftShadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#080817" flood-opacity=".65"/></filter>
+                    </defs>
+                    <g filter="url(#botSoftShadow)">
+                      <path d="M174 325 Q166 357 180 373 Q210 396 240 373 Q254 357 246 325Z" fill="url(#botSide)"/>
+                      <path d="M186 367 Q210 380 234 367" stroke="#a78bfa" stroke-width="4" stroke-linecap="round" fill="none" filter="url(#botGlow)"/>
+                      <g class="robot-arm-left"><path d="M143 248 Q105 237 94 273 L82 306 Q80 323 96 329 Q113 334 121 317 L149 282Z" fill="url(#botShell)" stroke="#e0e7ff" stroke-opacity=".35"/><path d="M95 291 L120 302" stroke="#657196" stroke-width="4" stroke-linecap="round"/></g>
+                      <g class="robot-arm-right"><path d="M277 248 Q315 237 326 273 L338 306 Q340 323 324 329 Q307 334 299 317 L271 282Z" fill="url(#botShell)" stroke="#e0e7ff" stroke-opacity=".35"/><path d="M325 291 L300 302" stroke="#657196" stroke-width="4" stroke-linecap="round"/></g>
+                      <path d="M157 224 Q210 207 263 224 Q294 242 286 291 Q279 337 245 350 Q210 361 175 350 Q141 337 134 291 Q126 242 157 224Z" fill="url(#botShell)" stroke="#d9e2ff" stroke-opacity=".6" stroke-width="1.5"/>
+                      <path d="M147 257 Q210 234 273 257" fill="none" stroke="#ffffff" stroke-opacity=".48" stroke-width="3" stroke-linecap="round"/>
+                      <rect x="171" y="266" width="78" height="53" rx="22" fill="url(#botSide)" stroke="#a7b2d2" stroke-width="2"/>
+                      <path d="M195 284 L187 293 L195 302 M225 284 L233 293 L225 302 M215 282 L205 304" fill="none" stroke="#67e8f9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#botGlow)"/>
+                      <rect x="185" y="208" width="50" height="37" rx="13" fill="url(#botSide)"/>
+                      <g id="robotHead">
+                        <path d="M210 64 L210 36" stroke="#aebcdb" stroke-width="9" stroke-linecap="round"/>
+                        <circle cx="210" cy="28" r="12" fill="url(#botAccent)" filter="url(#botGlow)"/>
+                        <rect x="56" y="109" width="49" height="91" rx="24" fill="url(#botSide)"/>
+                        <rect x="315" y="109" width="49" height="91" rx="24" fill="url(#botSide)"/>
+                        <rect x="62" y="125" width="14" height="58" rx="7" fill="url(#botAccent)"/>
+                        <rect x="344" y="125" width="14" height="58" rx="7" fill="url(#botAccent)"/>
+                        <rect x="80" y="58" width="260" height="181" rx="77" fill="url(#botShell)" stroke="#e2e8ff" stroke-opacity=".8" stroke-width="1.5"/>
+                        <path d="M116 90 Q210 48 304 90" stroke="#fff" stroke-opacity=".75" stroke-width="5" stroke-linecap="round" fill="none"/>
+                        <rect x="99" y="88" width="222" height="130" rx="53" fill="#202941" stroke="#8796bb" stroke-width="3"/>
+                        <rect x="105" y="94" width="210" height="118" rx="48" fill="url(#botGlass)"/>
+                        <path d="M126 117 Q210 84 294 117" fill="none" stroke="#dbeafe" stroke-opacity=".16" stroke-width="3" stroke-linecap="round"/>
+                        <g class="robot-blink">
+                          <g id="robotEyes" filter="url(#botGlow)">
+                            <rect x="145" y="130" width="30" height="43" rx="15" fill="url(#botEye)"/>
+                            <rect x="245" y="130" width="30" height="43" rx="15" fill="url(#botEye)"/>
+                          </g>
+                        </g>
+                        <path d="M195 182 Q210 195 225 182" stroke="#67e8f9" stroke-width="4" stroke-linecap="round" fill="none"/>
+                        <path d="M121 178 H132 M288 178 H299" stroke="#a78bfa" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+                      </g>
+                    </g>
+                  </svg>
                 </div>
-                <pre
-                  class="code-body"
-                ><code><span class="c-key">const</span> <span class="c-var">developer</span> = {
-  <span class="c-prop">name</span>: <span class="c-str">"Sathish"</span>,
-  <span class="c-prop">role</span>: <span class="c-str">"Software Developer"</span>,
-  <span class="c-prop">stack</span>: [<span class="c-str">"React", "Next.js", "Node.js", "Python", "Java", "React-Native"</span>],
-  <span class="c-prop">passion</span>: <span class="c-str">"Clean Code"</span>,
-  <span class="c-prop">available</span>: <span class="c-bool">true</span>
-};</code></pre>
               </div>
-              <div class="floating-chip chip-1" aria-hidden="true">⚛ React</div>
-              <div class="floating-chip chip-2" aria-hidden="true">
-                ▲ Next.js
-              </div>
-              <div class="floating-chip chip-3" aria-hidden="true">✦ Figma</div>
+              <span class="robot-chip robot-chip-left"><span></span> CURSOR TRACKING</span>
+              <span class="robot-chip robot-chip-right">&lt;/&gt; CREATIVE DEV</span>
+              <span class="robot-caption">MOVE YOUR CURSOR <span>↗</span></span>
             </div>
           </div>
         </div>
@@ -256,26 +296,34 @@
           <div class="about-grid">
             <div class="about-visual reveal">
               <div class="about-img-wrap">
-                <div class="about-img-glow" aria-hidden="true"></div>
-                <div class="about-card">
-                  <div class="about-avatar">
-                    <img
-                      src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1749317762/app/ca6yag7tphn531iipoz4.png"
-                      alt="Portrait of Sathish"
-                      width="180"
-                      height="180"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                  <div class="about-badge">
-                    <i class="fa-solid fa-code" aria-hidden="true"></i>
-                    <div>
-                      <strong>1+ Years</strong
-                      ><small>Hands-on Experience</small>
-                    </div>
-                  </div>
+
+
+                            <div class="hero-card-3d" id="aboutCard">
+              <div class="hero-glow" aria-hidden="true"></div>
+              <div class="orbit-ring" aria-hidden="true"></div>
+              <div class="code-window">
+                <div class="code-header">
+                  <span class="dot red"></span><span class="dot yellow"></span
+                  ><span class="dot green"></span
+                  ><span class="code-filename">developer.js</span>
                 </div>
+                <pre
+                  class="code-body"
+                ><code><span class="c-key">const</span> <span class="c-var">developer</span> = {
+                <span class="c-prop">name</span>: <span class="c-str">"Sathish"</span>,
+                <span class="c-prop">role</span>: <span class="c-str">"Software Developer"</span>,
+                <span class="c-prop">stack</span>: [<span class="c-str">"React", "Next.js", "Node.js", "Python", "Java", "React-Native"</span>],
+                <span class="c-prop">passion</span>: <span class="c-str">"Clean Code"</span>,
+                <span class="c-prop">available</span>: <span class="c-bool">true</span>
+                };</code></pre>
+              </div>
+              <div class="floating-chip chip-1" aria-hidden="true">⚛ React</div>
+              <div class="floating-chip chip-2" aria-hidden="true">
+                ▲ Next.js
+              </div>
+              <div class="floating-chip chip-3" aria-hidden="true">✦ Figma</div>
+            </div>
+          </div>
               </div>
             </div>
             <div class="about-content reveal">
@@ -619,15 +667,14 @@
                   ></i>
                   <h4>GIMP</h4>
                 </div>
-<div class="skill-card">
-  <i
-    class="fa-solid fa-wand-magic-sparkles"
-    style="color: #a855f7"
-    aria-hidden="true"
-  ></i>
-  <h4>Adobe Express</h4>
-</div>
-                
+                <div class="skill-card">
+                  <i
+                    class="fa-solid fa-wand-magic-sparkles"
+                    style="color: #a855f7"
+                    aria-hidden="true"
+                  ></i>
+                  <h4>Adobe Express</h4>
+                </div>
               </div>
             </section>
           </div>
@@ -814,7 +861,7 @@
             class="project-featured reveal"
             ><div class="project-featured-img">
               <img
-                src="https://res.cloudinary.com/website2002/image/upload/v1792565757/Logo_Jasmine_s_Beauty_Lounge_rsngs2.png"
+                src="https://res.cloudinary.com/dncyjrbtx/image/upload/v1750357875/cd_lpx73t.jpg"
                 alt="Jasmine's Beauty Lounge website"
                 width="900"
                 height="600"
